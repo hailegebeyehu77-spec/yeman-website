@@ -1,0 +1,388 @@
+
+{% extends 'website/base.html' %}
+{% load static %}
+{% block title %}Steam Management System | YEMAN{% endblock %}
+
+{% block content %}
+
+<!-- PROJECT HERO -->
+<section class="hero project-hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">YEMAN PORTFOLIO / COMPLETED PROJECT</p>
+
+        <h1>
+            Steam Management
+            <span>System</span>
+        </h1>
+
+        <p class="hero-description">
+            A private business management solution developed to help
+            a company organize its operations, manage projects, and
+            control access to business information.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'website:home' %}#contact"
+               class="button button-primary">
+                Discuss a Similar Project
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECT OVERVIEW -->
+<section class="content-section">
+    <div class="section-container">
+
+        <p class="section-label">PROJECT OVERVIEW</p>
+
+        <h2 class="section-heading">
+            A Practical Solution for Business Management
+        </h2>
+
+        <p class="section-description">
+            YEMAN developed this web-based system for a specific
+            company's internal operations. The application provides
+            different levels of access for employees and supports
+            the company's management activities.
+        </p>
+
+        <div class="project-summary-grid">
+
+            <article class="project-summary-card">
+                <h3>Project Type</h3>
+                <p>Private Business Management System</p>
+            </article>
+
+            <article class="project-summary-card">
+                <h3>Development Status</h3>
+                <p>Completed and delivered to the client</p>
+            </article>
+
+            <article class="project-summary-card">
+                <h3>Access</h3>
+                <p>Restricted to authorized company users</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- CLIENT PROFILE -->
+<section class="content-section client-profile-section">
+    <div class="section-container">
+
+        <p class="section-label">OUR CLIENT</p>
+
+        <h2 class="section-heading">
+            ADDIS IMPORT PLC
+        </h2>
+
+        <p class="client-business-name">
+            ADDIS SPA WORKS
+        </p>
+
+        <p class="section-description">
+            Addis Spa Works specializes in the design and installation
+            of custom-built saunas for residential and commercial
+            environments. Its services include steam-room solutions,
+            sauna installations, and after-sales support and routine
+            maintenance.
+        </p>
+
+        <div class="project-summary-grid">
+
+            <article class="project-summary-card">
+                <h3>Business Industry</h3>
+                <p>Steam, Sauna and Spa Solutions</p>
+            </article>
+
+            <article class="project-summary-card">
+                <h3>Business Services</h3>
+                <p>Sauna Design, Installation and Maintenance</p>
+            </article>
+
+            <article class="project-summary-card">
+                <h3>YEMAN's Contribution</h3>
+                <p>Custom Business Management System Development</p>
+            </article>
+
+        </div>
+
+        <p class="client-project-note">
+            YEMAN developed and delivered a private management
+            system to support the company's internal operations.
+        </p>
+
+    </div>
+</section>
+
+<section class="content-section interface-section"
+         aria-labelledby="interface-heading">
+
+    <div class="section-container">
+
+        <p class="section-label">SYSTEM INTERFACE</p>
+
+        <h2 class="section-heading" id="interface-heading">
+            Explore the Steam Management System
+        </h2>
+
+        <p class="section-description">
+            Explore the main interfaces of our business management solution.
+        </p>
+
+        <div class="interface-carousel" data-interface-carousel>
+
+            <div class="interface-viewport"
+                 data-interface-viewport
+                 tabindex="0"
+                 aria-label="Project screenshot gallery. Use arrow keys to navigate.">
+
+
+
+
+
+<div class="interface-track" data-interface-track>
+
+    <!-- 1. DASHBOARD -->
+    <figure class="interface-slide">
+        <div class="interface-image-frame">
+            <img src="{% static 'images/portfolio/steam-dashboard.png' %}"
+                 alt="Steam Management System dashboard"
+                 loading="lazy">
+        </div>
+        <figcaption>
+            <h3>Dashboard</h3>
+            <p>Overview of business activities and performance.</p>
+        </figcaption>
+    </figure>
+
+    <!-- 2. CUSTOMERS -->
+    <figure class="interface-slide">
+        <div class="interface-image-frame">
+            <img src="{% static 'images/portfolio/steam-customers.png' %}"
+                 alt="Customer management interface"
+                 loading="lazy">
+        </div>
+        <figcaption>
+            <h3>Customer Management</h3>
+            <p>Organizing and managing customer records.</p>
+        </figcaption>
+    </figure>
+
+    <!-- 3. INTERFACE 1 -->
+    <figure class="interface-slide">
+        <div class="interface-image-frame">
+            <img src="{% static 'images/portfolio/steam-interface-1.png' %}"
+                 alt="Management system interface one"
+                 loading="lazy">
+        </div>
+        <figcaption>
+            <h3>Business Management</h3>
+            <p>Additional view of the management application.</p>
+        </figcaption>
+    </figure>
+
+    <!-- 4. INTERFACE 2 -->
+    <figure class="interface-slide">
+        <div class="interface-image-frame">
+            <img src="{% static 'images/portfolio/steam-interface-2.png' %}"
+                 alt="Management system interface two"
+                 loading="lazy">
+        </div>
+        <figcaption>
+            <h3>Management Interface</h3>
+            <p>Additional system functionality.</p>
+        </figcaption>
+    </figure>
+
+    <!-- 5. INTERFACE 3 -->
+    <figure class="interface-slide">
+        <div class="interface-image-frame">
+            <img src="{% static 'images/portfolio/steam-interface-3.png' %}"
+                 alt="Management system interface three"
+                 loading="lazy">
+        </div>
+        <figcaption>
+            <h3>Business Operations</h3>
+            <p>Additional management features.</p>
+        </figcaption>
+    </figure>
+
+    <!-- 6. INTERFACE 4 -->
+    <figure class="interface-slide">
+        <div class="interface-image-frame">
+            <img src="{% static 'images/portfolio/steam-interface-4.png' %}"
+                 alt="Management system interface four"
+                 loading="lazy">
+        </div>
+        <figcaption>
+            <h3>System Interface</h3>
+            <p>Another view of the business management system.</p>
+        </figcaption>
+    </figure>
+
+</div>
+
+
+            </div>
+
+
+<div class="interface-controls">
+
+    <button type="button"
+            class="interface-arrow"
+            data-interface-prev
+            aria-label="Previous screenshot">
+        &#8592;
+    </button>
+
+    <div class="interface-dots" data-interface-dots></div>
+
+    <button type="button"
+            class="interface-arrow"
+            data-interface-next
+            aria-label="Next screenshot">
+        &#8594;
+    </button>
+
+</div>
+
+
+
+<div class="interface-dots">
+
+    <button type="button" data-interface-dot="0"
+            aria-label="Show dashboard" aria-current="true"></button>
+
+    <button type="button" data-interface-dot="1"
+            aria-label="Show customers"></button>
+
+    <button type="button" data-interface-dot="2"
+            aria-label="Show interface 1"></button>
+
+    <button type="button" data-interface-dot="3"
+            aria-label="Show interface 2"></button>
+
+    <button type="button" data-interface-dot="4"
+            aria-label="Show interface 3"></button>
+
+    <button type="button" data-interface-dot="5"
+            aria-label="Show interface 4"></button>
+
+</div>
+
+                <button type="button"
+                        class="interface-arrow"
+                        data-interface-next
+                        aria-label="Next screenshot">
+                    &#8594;
+                </button>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section class="content-section project-features-section">
+    <div class="section-container">
+
+        <p class="section-label">KEY FEATURES</p>
+
+        <h2 class="section-heading">
+            What the System Provides
+        </h2>
+
+        <div class="project-feature-grid">
+
+            <article class="project-feature-card">
+                <h3>Role-Based Access</h3>
+                <p>
+                    Three user roles: Owner, Office, and Warehouse,
+                    with access based on assigned responsibilities.
+                </p>
+            </article>
+
+            <article class="project-feature-card">
+                <h3>Project Management</h3>
+                <p>
+                    Tools for organizing and managing company project
+                    information.
+                </p>
+            </article>
+
+            <article class="project-feature-card">
+                <h3>Customer Management</h3>
+                <p>
+                    A central place to manage customer-related records.
+                </p>
+            </article>
+
+            <article class="project-feature-card">
+                <h3>Payment Tracking</h3>
+                <p>
+                    Payment records and validation within the
+                    management workflow.
+                </p>
+            </article>
+
+            <article class="project-feature-card">
+                <h3>Reports and Dashboard</h3>
+                <p>
+                    Management views and reports to help users review
+                    business information.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="content-section">
+    <div class="section-container">
+
+        <p class="section-label">TECHNOLOGY</p>
+
+        <h2 class="section-heading">
+            Built with Reliable Technologies
+        </h2>
+
+        <div class="project-tech-list">
+            <span>Python</span>
+            <span>Django</span>
+            <span>PostgreSQL</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRIVACY AND CONTACT -->
+<section class="content-section project-privacy-section">
+    <div class="section-container">
+
+        <h2 class="section-heading">
+            Developed for Private Business Use
+        </h2>
+
+        <p class="section-description">
+            The live application is private and intended for
+            authorized users of the client company. This portfolio
+            page describes the project without providing public
+            access to the production system or its confidential data.
+        </p>
+
+        <a href="{% url 'website:home' %}#contact"
+           class="button button-primary">
+            Request a Demonstration
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,342 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}YEMAN | Software That Works Around Your Business{% endblock %}
+{% block meta_description %}YEMAN designs and develops business websites, custom web applications, and management systems shaped around the way your business works.{% endblock %}
+{% block og_title %}YEMAN | Software That Works Around Your Business{% endblock %}
+{% block twitter_title %}YEMAN | Business Software Solutions{% endblock %}
+{% block content %}
+<!-- HERO: outcome-focused message, inspired by the reference site's editorial structure. -->
+<section class="ym-hero" id="home" aria-labelledby="hero-title">
+    <div class="ym-hero-gridline" aria-hidden="true"></div>
+    <div class="ym-container ym-hero-layout">
+        <div class="ym-hero-copy">
+            <p class="ym-eyebrow"><span></span> SOFTWARE TECHNOLOGY COMPANY</p>
+            <h1 id="hero-title">Make your business <em>easier to run.</em></h1>
+            <p class="ym-hero-description">
+                YEMAN designs and develops business websites, custom web applications,
+                and management systems shaped around the way your team works.
+            </p>
+            <div class="ym-hero-actions">
+                <a href="#contact" class="ym-button ym-button-primary">Discuss your project <span aria-hidden="true">↗</span></a>
+                <a href="#work" class="ym-button ym-button-ghost">Explore selected work</a>
+            </div>
+            <div class="ym-hero-note">
+                <span class="ym-hero-note-line" aria-hidden="true"></span>
+                <span>Practical solutions. Clear process. Useful outcomes.</span>
+            </div>
+        </div>
+
+        <div class="ym-hero-visual" aria-label="YEMAN branded software development workspace">
+            <div class="ym-hero-image-frame">
+                <img src="{% static 'images/yeman-branded-workspace.webp' %}" alt="YEMAN-branded software development workspace with code displayed on a large monitor and tablet" fetchpriority="high">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROOF BAND: meaningful principles rather than invented client counts or performance claims. -->
+<section class="ym-proof-band" aria-label="YEMAN approach">
+    <div class="ym-container ym-proof-grid">
+        <div><span class="ym-proof-index">01</span><span><strong>Business first</strong><small>Understand the need before choosing the tool.</small></span></div>
+        <div><span class="ym-proof-index">02</span><span><strong>Made to fit</strong><small>Shape software around real workflows.</small></span></div>
+        <div><span class="ym-proof-index">03</span><span><strong>Built to improve</strong><small>Leave room for maintenance and growth.</small></span></div>
+    </div>
+</section>
+
+<!-- PROBLEMS: describe the customer situations YEMAN can help address. -->
+<section class="ym-section ym-problems" id="problems" aria-labelledby="problems-title">
+    <div class="ym-container">
+        <div class="ym-section-heading">
+            <div>
+                <p class="ym-section-kicker">THE CHALLENGES</p>
+                <h2 id="problems-title">Your business shouldn't have to <span>work around its tools.</span></h2>
+            </div>
+            <p>As work grows, small process gaps can become daily obstacles. The right software can help bring structure, visibility, and consistency.</p>
+        </div>
+
+        <div class="ym-problem-grid">
+            <article class="ym-problem-card">
+                <span class="ym-problem-number">01</span>
+                <span class="ym-problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7V4m8 3V4M5 10h14M6 6h12a1 1 0 0 1 1 1v12H5V7a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>Repetitive manual work</h3>
+                <p>Teams repeat the same updates, calculations, or follow-ups instead of focusing on higher-value work.</p>
+            </article>
+            <article class="ym-problem-card">
+                <span class="ym-problem-number">02</span>
+                <span class="ym-problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                <h3>Scattered information</h3>
+                <p>Important records live in separate spreadsheets, messages, and applications that are hard to keep in sync.</p>
+            </article>
+            <article class="ym-problem-card">
+                <span class="ym-problem-number">03</span>
+                <span class="ym-problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h17M7 15l4-4 3 2 5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>Limited visibility</h3>
+                <p>It takes too long to understand project progress, stock movement, customer activity, or business performance.</p>
+            </article>
+            <article class="ym-problem-card">
+                <span class="ym-problem-number">04</span>
+                <span class="ym-problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H4zM8 20h8M12 16v4M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <h3>Tools that don't fit</h3>
+                <p>Off-the-shelf software does not always match the way your organization actually operates.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES: grouped into clear offers, with supporting capabilities kept visible. -->
+<section class="ym-section ym-services" id="services" aria-labelledby="services-title">
+    <div class="ym-container">
+        <div class="ym-section-heading">
+            <div>
+                <p class="ym-section-kicker">WHAT YEMAN DOES</p>
+                <h2 id="services-title">One technology partner for <span>the work that matters.</span></h2>
+            </div>
+            <p>From a professional website to an internal business platform, we help turn operational requirements into digital products people can use.</p>
+        </div>
+
+        <div class="ym-service-grid">
+            <article class="ym-service-card ym-service-card-featured">
+                <span class="ym-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 8h18M7 6h.01M10 6h.01M8 22h8M12 19v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="ym-service-label">01 / CUSTOM SYSTEMS</span>
+                <h3>Business management systems</h3>
+                <p>Bring customers, projects, staff, inventory, and operational records into a system designed for your processes.</p>
+                <span class="ym-service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="ym-service-card">
+                <span class="ym-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="ym-service-label">02 / WEB APPLICATIONS</span>
+                <h3>Custom web applications</h3>
+                <p>Purpose-built tools for the specific tasks, users, and workflows that matter to your organization.</p>
+                <span class="ym-service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="ym-service-card">
+                <span class="ym-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01M7 13h4M7 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="ym-service-label">03 / DIGITAL PRESENCE</span>
+                <h3>Business websites</h3>
+                <p>Clear, responsive websites that explain what you do and help customers take the next step.</p>
+                <span class="ym-service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="ym-service-card">
+                <span class="ym-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.2" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 6H14a4 4 0 0 1 4 4v5.8M6 8.2v5.6a4 4 0 0 0 4 4h5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="ym-service-label">04 / INTEGRATION & SUPPORT</span>
+                <h3>Connect and improve systems</h3>
+                <p>Integrate tools, simplify repetitive steps, improve reporting, and maintain existing applications.</p>
+                <span class="ym-service-arrow" aria-hidden="true">↗</span>
+            </article>
+        </div>
+
+        <div class="ym-capabilities">
+            <span class="ym-capabilities-title">ADDITIONAL CAPABILITIES</span>
+            <div class="ym-capability-list">
+                <span>Inventory & procurement</span>
+                <span>Data & reporting</span>
+                <span>Mobile-ready experiences</span>
+                <span>UI / UX design</span>
+                <span>API integration</span>
+                <span>Maintenance & support</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SELECTED WORK: use the actual client product screenshot, not an illustrative mockup. -->
+<section class="ym-work" id="work" aria-labelledby="work-title">
+    <div class="ym-container">
+        <div class="ym-section-heading ym-work-heading">
+            <div>
+                <p class="ym-section-kicker">SELECTED WORK</p>
+                <h2 id="work-title">Technology built to solve <span>real operational needs.</span></h2>
+            </div>
+            <p>One example of how YEMAN turns a business requirement into a working digital system.</p>
+        </div>
+
+        <article class="ym-case-study">
+            <div class="ym-case-copy">
+                <p class="ym-case-eyebrow"><span></span> COMPLETED PROJECT · BUSINESS SOFTWARE</p>
+                <p class="ym-case-client">ADDIS IMPORT PLC</p>
+                <h3>Steam Management System</h3>
+                <p class="ym-case-summary">A private management platform built to organize operational activity, project records, customers, and payment workflows in one place.</p>
+                <div class="ym-case-details">
+                    <div><span>THE BUILD</span><p>A custom web-based business management system.</p></div>
+                    <div><span>KEY AREAS</span><p>Projects, customers, payments, purchasing, and role-based access.</p></div>
+                </div>
+                <div class="ym-case-tags"><span>Django</span><span>PostgreSQL</span><span>Role-based access</span></div>
+                <a href="{% url 'website:steam_project' %}" class="ym-button ym-button-primary">Read the case study <span aria-hidden="true">↗</span></a>
+                <small class="ym-case-privacy">The live application is private. This portfolio shows selected interface screenshots only.</small>
+            </div>
+            <div class="ym-case-visual">
+                <div class="ym-case-window-bar"><span><i></i><i></i><i></i></span><strong>STEAM MANAGEMENT SYSTEM</strong><small>PROJECT OVERVIEW</small></div>
+                <div class="ym-case-screenshot">
+                    <img src="{% static 'images/portfolio/steam-dashboard.png' %}" alt="Actual dashboard screenshot from the Steam Management System developed for ADDIS IMPORT PLC" loading="lazy">
+                </div>
+                <p>SELECTED PRODUCT INTERFACE / DASHBOARD</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="ym-section ym-process" id="process" aria-labelledby="process-title">
+    <div class="ym-container">
+        <div class="ym-section-heading">
+            <div>
+                <p class="ym-section-kicker">HOW WE WORK</p>
+                <h2 id="process-title">Understand. Plan. Build. <span>Keep improving.</span></h2>
+            </div>
+            <p>A clear process helps keep the project focused, the expectations realistic, and the result connected to the original business need.</p>
+        </div>
+
+        <div class="ym-process-track">
+            <article class="ym-process-step"><span class="ym-step-number">01</span><span class="ym-step-line"></span><h3>Understand</h3><p>Discuss the challenge, people involved, and how the work happens today.</p></article>
+            <article class="ym-process-step"><span class="ym-step-number">02</span><span class="ym-step-line"></span><h3>Define</h3><p>Agree the scope, priorities, and what a useful result should look like.</p></article>
+            <article class="ym-process-step"><span class="ym-step-number">03</span><span class="ym-step-line"></span><h3>Build</h3><p>Develop and test the solution, reviewing important decisions along the way.</p></article>
+            <article class="ym-process-step"><span class="ym-step-number">04</span><span class="ym-step-line"></span><h3>Improve</h3><p>Prepare handover and discuss maintenance or future improvements where needed.</p></article>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT / WHY YEMAN -->
+<section class="ym-about" id="about" aria-labelledby="about-title">
+    <div class="ym-container ym-about-layout">
+        <div class="ym-about-visual">
+            <img src="{% static 'images/yeman-workspace.webp' %}" alt="Software development workspace with dual monitors and digital tools" loading="lazy">
+            <div class="ym-about-image-caption"><span class="ym-about-caption-mark">Y</span><span><strong>YEMAN</strong><small>Software technology company</small></span></div>
+        </div>
+        <div class="ym-about-copy">
+            <p class="ym-section-kicker">ABOUT YEMAN</p>
+            <h2 id="about-title">A practical technology partner, <span>focused on your business.</span></h2>
+            <p class="ym-about-lead">Good software begins with understanding the people and processes it is meant to support.</p>
+            <p>YEMAN focuses on practical digital solutions: websites that communicate clearly, applications that support specific workflows, and business systems that help teams organize their work.</p>
+            <div class="ym-about-principles">
+                <div><b>01</b><span><strong>Clarity before code</strong><small>Start with the real problem, not a feature list.</small></span></div>
+                <div><b>02</b><span><strong>Fit for the workflow</strong><small>Choose an approach that suits the way the team works.</small></span></div>
+                <div><b>03</b><span><strong>Useful beyond launch</strong><small>Think about handover, maintenance, and future needs.</small></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WAYS TO ENGAGE -->
+<section class="ym-section ym-engagement" aria-labelledby="engagement-title">
+    <div class="ym-container">
+        <div class="ym-section-heading">
+            <div>
+                <p class="ym-section-kicker">WAYS TO START</p>
+                <h2 id="engagement-title">Start with the need. <span>Build from there.</span></h2>
+            </div>
+            <p>You do not need a complete technical specification to begin. A clear description of the business challenge is a useful first step.</p>
+        </div>
+        <div class="ym-engagement-grid">
+            <article class="ym-engagement-card"><span>01</span><h3>A defined project</h3><p>For a website, application, integration, or a specific feature with a clear scope.</p><a href="#contact">Discuss a project ↗</a></article>
+            <article class="ym-engagement-card"><span>02</span><h3>A custom business system</h3><p>For teams that need a dedicated platform to organize records and operational workflows.</p><a href="#contact">Describe your workflow ↗</a></article>
+            <article class="ym-engagement-card"><span>03</span><h3>Improve existing software</h3><p>For an existing website or application that needs changes, integration, or maintenance.</p><a href="#contact">Talk about improvements ↗</a></article>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ: native details/summary keeps the interaction usable without extra JavaScript. -->
+<section class="ym-section ym-faq" id="faq" aria-labelledby="faq-title">
+    <div class="ym-container ym-faq-layout">
+        <div class="ym-faq-intro">
+            <p class="ym-section-kicker">COMMON QUESTIONS</p>
+            <h2 id="faq-title">A few things you may want to <span>know first.</span></h2>
+            <p>Still have a question? Send us a short message and tell us what you are planning.</p>
+            <a class="ym-text-link" href="#contact">Ask YEMAN a question <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ym-faq-list">
+            <details class="ym-faq-item" open>
+                <summary>How much does a website or business system cost?</summary>
+                <p>It depends on the scope, features, integrations, and support required. We first discuss the need, then define the work clearly enough to prepare an estimate.</p>
+            </details>
+            <details class="ym-faq-item">
+                <summary>Do I need to know exactly what software I need?</summary>
+                <p>No. Start by explaining the business process or problem. We can discuss possible approaches and clarify the requirements before development begins.</p>
+            </details>
+            <details class="ym-faq-item">
+                <summary>Can YEMAN improve an existing website or application?</summary>
+                <p>Yes. Share what you already have, what is not working as expected, and what you want to improve. The next step depends on the existing technology and scope.</p>
+            </details>
+            <details class="ym-faq-item">
+                <summary>What happens after the software is delivered?</summary>
+                <p>Handover and any ongoing maintenance or support should be agreed as part of the project scope. We can discuss the support your solution will need.</p>
+            </details>
+            <details class="ym-faq-item">
+                <summary>How do we get started?</summary>
+                <p>Use the contact form to describe your business, the challenge, and the outcome you are looking for. YEMAN can then review the enquiry and discuss suitable next steps.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT: preserve the existing ModelForm, CSRF, honeypot and Django messages. -->
+<section class="ym-contact" id="contact" aria-labelledby="contact-title">
+    <div class="ym-container ym-contact-grid">
+        <div class="ym-contact-copy">
+            <p class="ym-section-kicker">LET'S TALK</p>
+            <h2 id="contact-title">Tell us what you need to <span>make work better.</span></h2>
+            <p class="ym-contact-intro">Share the problem, the idea, or the process you want to improve. We'll review your message and get back to you using the email address you provide.</p>
+            <div class="ym-contact-points">
+                <div><b>01</b><span>Describe the business challenge.</span></div>
+                <div><b>02</b><span>Tell us what a better outcome looks like.</span></div>
+                <div><b>03</b><span>Start a practical conversation with YEMAN.</span></div>
+            </div>
+            <div class="ym-contact-brand">
+                <img src="{% static 'images/yeman-symbol.png' %}" alt="" width="42" height="42" loading="lazy">
+                <span><strong>YEMAN</strong><small>SOFTWARE TECHNOLOGY COMPANY</small></span>
+            </div>
+        </div>
+
+        <div class="ym-form-card">
+            <div class="ym-form-heading">
+                <p class="ym-form-kicker">PROJECT ENQUIRY</p>
+                <h3>Start a conversation</h3>
+                <p>Fields marked below are required.</p>
+            </div>
+
+            {% if messages %}
+                <div class="contact-messages" aria-live="polite">
+                    {% for message in messages %}
+                        <p class="contact-alert {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'website:home' %}#contact" class="ym-contact-form">
+                {% csrf_token %}
+                <div class="contact-honeypot" aria-hidden="true">
+                    <label for="{{ contact_form.website.id_for_label }}">Leave this field empty</label>
+                    {{ contact_form.website }}
+                </div>
+                {{ contact_form.non_field_errors }}
+
+                <div class="ym-form-grid">
+                    <div class="ym-field">
+                        <label for="{{ contact_form.name.id_for_label }}">Full name</label>
+                        {{ contact_form.name }}
+                        {% for error in contact_form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="ym-field">
+                        <label for="{{ contact_form.email.id_for_label }}">Email address</label>
+                        {{ contact_form.email }}
+                        {% for error in contact_form.email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="ym-field ym-field-wide">
+                        <label for="{{ contact_form.subject.id_for_label }}">What do you need help with?</label>
+                        {{ contact_form.subject }}
+                        {% for error in contact_form.subject.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="ym-field ym-field-wide">
+                        <label for="{{ contact_form.message.id_for_label }}">Tell us a little more</label>
+                        {{ contact_form.message }}
+                        {% for error in contact_form.message.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="ym-button ym-button-primary ym-submit">Send enquiry <span aria-hidden="true">↗</span></button>
+                <p class="ym-form-privacy">Your details are used to respond to your enquiry.</p>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YEMAN - Inquiry Confirmation</title>
+</head>
+
+<body style="margin:0; padding:30px 12px; background:#f4f4f4;
+             font-family:Arial,sans-serif; color:#222;">
+
+    <div style="max-width:650px; margin:auto; background:#ffffff;
+                border:1px solid #e5e5e5; border-radius:8px;
+                overflow:hidden;">
+
+        <!-- YEMAN HEADER -->
+        <header style="background:#07102D; padding:28px;
+                       text-align:center;">
+
+            <h1 style="color:#ffffff; margin:0;">YEMAN</h1>
+
+            <p style="color:#d5d9e5; font-size:12px;">
+                SOFTWARE TECHNOLOGY COMPANY
+            </p>
+
+        </header>
+
+        <!-- EMAIL CONTENT -->
+        <main style="padding:30px;">
+
+            <h2 style="color:#07102D;">
+                Thank You for Contacting YEMAN!
+            </h2>
+
+            <p style="font-size:15px; line-height:1.8;">
+                Hello {{ contact.name }},
+            </p>
+
+            <p style="font-size:14px; line-height:1.8; color:#555555;">
+                Thank you for reaching out to YEMAN.
+                We have successfully received your inquiry.
+                Our team will review your request and get back to you.
+            </p>
+
+            <!-- INQUIRY INFORMATION -->
+            <div style="background:#f7f8fa; padding:20px;
+                        border-radius:6px; margin-top:25px;">
+
+                <h3 style="color:#07102D; margin-top:0;">
+                    Your Inquiry Details
+                </h3>
+
+                <p style="font-size:14px;">
+                    <strong>Subject:</strong> {{ contact.subject }}
+                </p>
+
+                <p style="font-size:14px;">
+                    <strong>Received:</strong>
+                    {{ contact.created_at|date:"F j, Y, g:i A" }}
+                </p>
+
+            </div>
+
+            <p style="font-size:14px; line-height:1.8;
+                      color:#555555; margin-top:25px;">
+                We appreciate your interest in our services.
+                We look forward to discussing how we can help
+                your business.
+            </p>
+
+            <p style="font-size:14px; line-height:1.8;">
+                Best regards,<br>
+                <strong>YEMAN Team</strong>
+            </p>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer style="padding:20px; background:#f4f4f4;
+                       text-align:center;">
+
+            <p>YEMAN Software Technology Company</p>
+
+            <p style="color:#888888; font-size:12px;">
+                Technology That Solves Real Business Problems.
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>

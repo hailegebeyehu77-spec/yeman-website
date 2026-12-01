@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New YEMAN Customer Inquiry</title>
+</head>
+<body style="margin:0; padding:30px 12px; background:#f4f4f4; font-family:Arial,sans-serif; color:#222;">
+
+    <div style="max-width:650px; margin:auto; background:#fff; border:1px solid #e5e5e5; border-radius:8px; overflow:hidden;">
+
+        <header style="background:#07102D; padding:28px; text-align:center;">
+            <h1 style="color:#fff; margin:0;">YEMAN</h1>
+            <p style="color:#d5d9e5; font-size:12px;">
+                SOFTWARE TECHNOLOGY COMPANY
+            </p>
+        </header>
+
+        <main style="padding:30px;">
+            <h2 style="color:#07102D;">New Customer Inquiry</h2>
+
+            <p style="color:#666; line-height:1.7;">
+                A potential customer has submitted a new inquiry
+                through the YEMAN website.
+            </p>
+
+            <section style="background:#f7f8fa; padding:20px; border-radius:6px;">
+                <h3>Customer Information</h3>
+
+                <p><strong>Full Name:</strong> {{ contact.name }}</p>
+                <p><strong>Email Address:</strong> {{ contact.email }}</p>
+                <p><strong>Subject:</strong> {{ contact.subject }}</p>
+                <p>
+                    <strong>Received:</strong>
+                    {{ contact.created_at|date:"F j, Y, g:i A" }}
+                </p>
+            </section>
+
+            <section style="margin-top:25px;">
+                <h3 style="color:#07102D;">Project Description</h3>
+
+                <div style="padding:20px; border:1px solid #ddd; border-radius:6px; line-height:1.8; overflow-wrap:anywhere;">
+                    {{ contact.message|linebreaksbr }}
+                </div>
+            </section>
+
+            <p style="margin-top:25px; color:#666; font-size:13px;">
+                You can reply directly to this email to respond to the customer.
+            </p>
+        </main>
+
+        <footer style="padding:20px; background:#f4f4f4; text-align:center;">
+            <p>YEMAN Software Technology Company</p>
+            <p style="color:#888; font-size:12px;">
+                Technology That Solves Real Business Problems.
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>
