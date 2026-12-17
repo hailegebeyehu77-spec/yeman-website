@@ -79,43 +79,54 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-main">
-                <a href="{% url 'website:home' %}#home" class="footer-brand-lockup" aria-label="YEMAN home">
-                    <img class="footer-logo" src="{% static 'images/yeman-symbol.png' %}" alt="" width="40" height="40">
-                    <span class="footer-brand-copy">
-                        <span class="footer-brand-name">YEMAN</span>
-                    </span>
-                </a>
-                <p class="footer-main-tagline">SOFTWARE TECHNOLOGY COMPANY</p>
-                <p>Software shaped around real business needs.</p>
-            </div>
+    <div class="footer-inner">
 
-            <div class="footer-middle">
-                <p class="footer-heading">Explore YEMAN</p>
-                <nav class="footer-links" aria-label="Footer navigation">
-                    <a href="{% url 'website:home' %}#services">Services</a>
-                    <a href="{% url 'website:home' %}#work">Our work</a>
-                    <a href="{% url 'website:home' %}#process">How we work</a>
-                    <a href="{% url 'website:home' %}#about">About</a>
-                    <a href="{% url 'website:home' %}#faq">FAQ</a>
-                    <a href="{% url 'website:home' %}#contact">Contact</a>
-                </nav>
-            </div>
+        <div class="footer-main">
+            <a href="{% url 'website:home' %}#home"
+               class="footer-brand-lockup"
+               aria-label="YEMAN home">
+                <img class="footer-logo"
+                     src="{% static 'images/yeman-symbol.png' %}"
+                     alt="" width="40" height="40">
+                <span class="footer-brand-copy">
+                    <span class="footer-brand-name">YEMAN</span>
+                </span>
+            </a>
 
-            <div class="footer-cta-block">
-                <p class="footer-heading">Have a project in mind?</p>
-                <a class="footer-top-link" href="{% url 'website:home' %}#contact">Let's talk <span aria-hidden="true">↗</span></a>
-            </div>
-
-            <div class="footer-bottom">
-                <span>&copy; {% now "Y" %} YEMAN. All rights reserved.</span>
-                <span>Built around your business.</span>
-                <a href="{% url 'website:home' %}#home">Back to top ↑</a>
-            </div>
+            <p class="footer-main-tagline">
+                SOFTWARE TECHNOLOGY COMPANY
+            </p>
+            <p>Technology that solves real business problems.</p>
         </div>
-    </footer>
 
+        <div class="footer-middle">
+            <p class="footer-heading">Explore YEMAN</p>
+
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="{% url 'website:home' %}#services">Services</a>
+                <a href="{% url 'website:home' %}#work">Our Work</a>
+                <a href="{% url 'website:home' %}#process">How We Work</a>
+                <a href="{% url 'website:home' %}#about">About</a>
+                <a href="{% url 'website:home' %}#contact">Contact</a>
+            </nav>
+        </div>
+
+        <div class="footer-cta-block">
+            <p class="footer-heading">Have a project in mind?</p>
+            <a class="footer-top-link"
+               href="{% url 'website:home' %}#contact">
+                Start a conversation <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; {% now "Y" %} YEMAN. All rights reserved.</span>
+            <span>Built around your business.</span>
+            <a href="{% url 'website:home' %}#home">Back to top ↑</a>
+        </div>
+
+    </div>
+</footer>
     <script src="{% static 'js/main.js' %}" defer></script>
 </body>
 </html>

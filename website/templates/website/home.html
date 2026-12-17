@@ -273,26 +273,49 @@
 <section class="ym-contact" id="contact" aria-labelledby="contact-title">
     <div class="ym-container ym-contact-grid">
         <div class="ym-contact-copy">
-            <p class="ym-section-kicker">LET'S TALK</p>
-            <h2 id="contact-title">Tell us what you need to <span>make work better.</span></h2>
-            <p class="ym-contact-intro">Share the problem, the idea, or the process you want to improve. We'll review your message and get back to you using the email address you provide.</p>
-            <div class="ym-contact-points">
-                <div><b>01</b><span>Describe the business challenge.</span></div>
-                <div><b>02</b><span>Tell us what a better outcome looks like.</span></div>
-                <div><b>03</b><span>Start a practical conversation with YEMAN.</span></div>
-            </div>
-            <div class="ym-contact-brand">
-                <img src="{% static 'images/yeman-symbol.png' %}" alt="" width="42" height="42" loading="lazy">
-                <span><strong>YEMAN</strong><small>SOFTWARE TECHNOLOGY COMPANY</small></span>
-            </div>
+    <p class="ym-section-kicker">CONTACT YEMAN</p>
+
+    <h2 id="contact-title">
+        Let's build something <span>meaningful.</span>
+    </h2>
+
+    <p class="ym-contact-intro">
+        Have a project in mind? Tell us about your business,
+        your challenges, and the technology you need.
+        Let's explore how YEMAN can help.
+    </p>
+
+    <div class="ym-contact-points">
+        <div>
+            <b>01</b>
+            <span>Share your project or business challenge.</span>
         </div>
+        <div>
+            <b>02</b>
+            <span>Describe the outcome you want to achieve.</span>
+        </div>
+        <div>
+            <b>03</b>
+            <span>Start a practical conversation with YEMAN.</span>
+        </div>
+    </div>
+
+    <div class="ym-contact-brand">
+        <img src="{% static 'images/yeman-symbol.png' %}"
+             alt="" width="42" height="42" loading="lazy">
+        <span>
+            <strong>YEMAN</strong>
+            <small>SOFTWARE TECHNOLOGY COMPANY</small>
+        </span>
+    </div>
+</div>
 
         <div class="ym-form-card">
-            <div class="ym-form-heading">
-                <p class="ym-form-kicker">PROJECT ENQUIRY</p>
-                <h3>Start a conversation</h3>
-                <p>Fields marked below are required.</p>
-            </div>
+           <div class="ym-form-heading">
+    <p class="ym-form-kicker">PROJECT ENQUIRY</p>
+    <h3>Tell us about your project</h3>
+    <p>Complete the form below and our team will review your enquiry.</p>
+</div>
 
             {% if messages %}
                 <div class="contact-messages" aria-live="polite">
@@ -333,7 +356,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="ym-button ym-button-primary ym-submit">Send enquiry <span aria-hidden="true">↗</span></button>
+                <button type="submit" class="ym-button ym-button-primary ym-submit">Send project enquiry <span aria-hidden="true">↗</span></button>
                 <p class="ym-form-privacy">Your details are used to respond to your enquiry.</p>
             </form>
         </div>
