@@ -203,7 +203,7 @@ button {
     color: var(--blue);
 }
 
-.section-head p {
+.section-head p:not(.kicker) {
     margin-top: 1.1rem;
     font-size: var(--lead);
     color: var(--muted);
@@ -1042,7 +1042,7 @@ button {
     font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
 }
 
-.related-case p {
+.related-case p:not(.kicker) {
     margin-top: 0.5rem;
     max-width: 60ch;
     color: var(--muted);
@@ -1400,7 +1400,7 @@ a.channel:hover {
     font-size: 1.5rem;
 }
 
-.form-card__head p {
+.form-card__head p:not(.kicker) {
     margin-top: 0.5rem;
     color: var(--muted);
 }
