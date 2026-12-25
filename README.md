@@ -57,3 +57,13 @@ Favicons, the web-app icons and the social preview image are generated from
 `static/images/yeman-symbol.png` and `static/images/yeman-logo-english-white.png`
 by `scripts/generate_brand_assets.py` (needs Pillow, development only).
 Portfolio screenshots are converted to WebP by `scripts/optimize_images.py`.
+
+## Case studies
+
+The portfolio is a registry of `CaseStudy` entries in `website/portfolio.py`.
+Each entry drives its own page at `/portfolio/<slug>/`, its card in the Work
+section of the home page, the footer links and the sitemap, so adding a project
+means adding one entry and its screenshots. Put the source PNGs in
+`static/images/portfolio-src/` (not committed) with the entry's image stems,
+then run `scripts/optimize_images.py` to write the responsive WebP files to
+`static/images/portfolio/`, which are committed.

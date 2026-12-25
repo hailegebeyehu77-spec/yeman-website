@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from .models import ContactMessage
 from .network import get_client_ip
+from .portfolio import CASE_STUDIES
 
 PLAIN_STATIC = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
@@ -48,13 +49,29 @@ class PageTests(WebsiteTestCase):
     def test_home_accepts_head_requests(self):
         self.assertEqual(self.client.head(reverse("website:home")).status_code, 200)
 
-    def test_case_study_renders_with_one_set_of_gallery_controls(self):
-        response = self.client.get(reverse("website:steam_project"))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Steam Management")
-        self.assertContains(response, "data-gallery-next", count=1)
-        self.assertContains(response, "data-gallery-prev", count=1)
-        self.assertContains(response, "data-gallery-slide", count=6)
+    def test_case_studies_render_with_one_set_of_gallery_controls(self):
+        for case in CASE_STUDIES.values():
+            with self.subTest(case=case.slug):
+                response = self.client.get(reverse("website:case_study", args=[case.slug]))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, case.name)
+                self.assertContains(response, "data-gallery-next", count=1)
+                self.assertContains(response, "data-gallery-prev", count=1)
+                self.assertContains(response, "data-gallery-slide", count=len(case.screens))
+
+    def test_case_studies_are_linked_from_the_homepage_and_each_other(self):
+        home = self.client.get(reverse("website:home"))
+        self.assertContains(home, "/portfolio/steam-erp/")
+        self.assertContains(home, "/portfolio/steam-management-system/")
+        erp = self.client.get("/portfolio/steam-erp/")
+        self.assertContains(erp, 'href="/portfolio/steam-management-system/"')
+        older = self.client.get("/portfolio/steam-management-system/")
+        self.assertContains(older, 'href="/portfolio/steam-erp/"')
+
+    def test_unknown_case_study_uses_the_branded_404(self):
+        response = self.client.get("/portfolio/no-such-project/")
+        self.assertEqual(response.status_code, 404)
+        self.assertContains(response, "We can't find that page.", status_code=404)
 
     def test_old_about_page_redirects_to_about_section(self):
         response = self.client.get("/about/")
@@ -112,6 +129,7 @@ class ServiceEndpointTests(WebsiteTestCase):
     def test_sitemap_lists_public_pages_only(self):
         response = self.client.get("/sitemap.xml")
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "/portfolio/steam-erp/")
         self.assertContains(response, "/portfolio/steam-management-system/")
         self.assertNotContains(response, "/about/")
 

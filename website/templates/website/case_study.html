@@ -1,0 +1,169 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="project-hero" aria-labelledby="project-title">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="{% url 'website:home' %}">Home</a>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            <a href="{% url 'website:home' %}#work">Selected work</a>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            <span aria-current="page">{{ case.name }}</span>
+        </nav>
+
+        <div class="project-hero__grid">
+            <div>
+                <p class="kicker">Case study · {{ case.status }}</p>
+                <h1 id="project-title">{{ case.title_start }} <span>{{ case.title_accent }}</span></h1>
+                <p class="lead">{{ case.lead }}</p>
+                <div class="btn-row">
+                    <a class="btn btn--primary btn--lg" href="{% url 'website:home' %}#contact">Discuss a similar project
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a class="btn btn--secondary btn--lg" href="#interface">View the interface</a>
+                </div>
+            </div>
+            {% include "website/_screen.html" with screen=case.hero sizes="(min-width: 980px) 540px, 92vw" eager=True %}
+        </div>
+
+        <dl class="facts">
+            <div class="fact"><dt><span>Client</span></dt><dd><strong>{{ case.client }}</strong></dd></div>
+            <div class="fact"><dt><span>Industry</span></dt><dd><strong>{{ case.industry }}</strong></dd></div>
+            <div class="fact"><dt><span>Project type</span></dt><dd><strong>{{ case.project_type }}</strong></dd></div>
+            <div class="fact"><dt><span>Technology</span></dt><dd><strong>{{ case.technology }}</strong></dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="overview-title">
+    <div class="container project-overview">
+        <div class="section-head">
+            <p class="kicker">Project overview</p>
+            <h2 id="overview-title">{{ case.overview_heading.0 }} <span>{{ case.overview_heading.1 }}</span></h2>
+            <p>{{ case.overview }}</p>
+        </div>
+        <div class="summary-list">
+            {% for item in case.summary %}<div class="card"><h3>{{ item.label }}</h3><p>{{ item.value }}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="client-title">
+    <div class="container project-overview">
+        <div>
+            <div class="section-head">
+                <p class="kicker">Our client</p>
+                <h2 id="client-title">{{ case.client_heading.0 }} <span>{{ case.client_heading.1 }}</span></h2>
+                <p>{{ case.client_text }}</p>
+            </div>
+            <div class="client-note">
+                <strong>YEMAN's contribution.</strong> {{ case.contribution }}
+            </div>
+        </div>
+        <div class="summary-list">
+            {% for item in case.client_summary %}<div class="card"><h3>{{ item.label }}</h3><p>{{ item.value }}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="interface" aria-labelledby="interface-title">
+    <div class="container">
+        <div class="section-head">
+            <p class="kicker">System interface</p>
+            <h2 id="interface-title">Explore <span>{{ case.name }}.</span></h2>
+            <p>{{ case.gallery_intro }}</p>
+        </div>
+
+        <div class="gallery" data-gallery>
+            <div class="gallery__viewport" data-gallery-viewport tabindex="0" aria-roledescription="carousel" aria-label="Interface screenshots">
+                <div class="gallery__track" data-gallery-track>
+                    {% for screen in case.screens %}
+                    <figure class="gallery__slide" data-gallery-slide>
+                        {% include "website/_screen.html" with screen=screen sizes="(min-width: 1180px) 1100px, 92vw" %}
+                        <figcaption><h3>{{ screen.title }}</h3><p>{{ screen.text }}</p></figcaption>
+                    </figure>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="gallery__controls">
+                <div class="gallery__buttons">
+                    <button class="gallery__button" type="button" data-gallery-prev aria-label="Previous screenshot">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                    </button>
+                    <button class="gallery__button" type="button" data-gallery-next aria-label="Next screenshot">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                </div>
+                <div class="gallery__dots" data-gallery-dots role="tablist" aria-label="Choose a screenshot"></div>
+                <p class="gallery__status" data-gallery-status aria-live="polite">1 / {{ case.screens|length }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="features-title">
+    <div class="container">
+        <div class="section-head">
+            <p class="kicker">Key features</p>
+            <h2 id="features-title">What the system <span>provides.</span></h2>
+        </div>
+        <div class="grid grid--3">
+            {% for feature in case.features %}
+            <article class="card card--hover reveal{% cycle '' ' reveal--delay-1' ' reveal--delay-2' %}">
+                <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ feature.icon_svg|safe }}</svg></span>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="tech-title">
+    <div class="container">
+        <div class="section-head">
+            <p class="kicker">Technology</p>
+            <h2 id="tech-title">Built with <span>reliable technologies.</span></h2>
+        </div>
+        <ul class="chip-list tech-list" aria-label="Technologies used">
+            {% for name in case.tech %}<li class="chip chip--soft">{{ name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+{% if related %}
+<section class="section section--tight" aria-labelledby="related-title">
+    <div class="container">
+        <div class="related-case reveal">
+            <div>
+                <p class="kicker">Related project</p>
+                <h2 id="related-title">{{ related.name }}</h2>
+                <p>{{ case.related_text }}</p>
+            </div>
+            <a class="btn btn--secondary" href="{% url 'website:case_study' related.slug %}">Read the case study
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="cta-panel reveal">
+            <div>
+                <p class="kicker kicker--plain">Developed for private business use</p>
+                <h2 id="cta-title">{{ case.cta_heading }}</h2>
+                <p>{{ case.cta_text }}</p>
+            </div>
+            <a class="btn btn--light btn--lg" href="{% url 'website:home' %}#contact">Request a demonstration
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -97,8 +97,8 @@
                     <ul>
                         <li><a href="{% url 'website:home' %}#services">Services</a></li>
                         <li><a href="{% url 'website:home' %}#work">Selected work</a></li>
-                        <li><a href="{% url 'website:steam_project' %}">Steam Management System</a></li>
-                        <li><a href="{% url 'website:home' %}#process">How we work</a></li>
+                        {% for case in case_studies %}<li><a href="{% url 'website:case_study' case.slug %}">{{ case.name }}</a></li>
+                        {% endfor %}                        <li><a href="{% url 'website:home' %}#process">How we work</a></li>
                         <li><a href="{% url 'website:home' %}#faq">Common questions</a></li>
                     </ul>
                 </div>

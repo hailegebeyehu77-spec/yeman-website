@@ -1003,6 +1003,48 @@ button {
     height: auto;
 }
 
+.case-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.case--light {
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.case--light .case__client { color: var(--blue); }
+.case--light h3 { color: var(--navy); }
+.case--light .case__summary { color: var(--text); }
+.case--light .case__facts { border-top-color: var(--line); }
+.case--light .case__facts span { color: var(--muted); }
+.case--light .case__facts p { color: var(--text); }
+.case--light .case__note { color: var(--muted); }
+
+.related-case {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.related-case h2 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+}
+
+.related-case p {
+    margin-top: 0.5rem;
+    max-width: 60ch;
+    color: var(--muted);
+}
+
 /* ---------- Process --------------------------------------------------- */
 .process {
     position: relative;

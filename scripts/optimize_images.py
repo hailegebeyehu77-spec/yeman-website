@@ -5,7 +5,7 @@ project root with Pillow installed:
 
     .venv/bin/python scripts/optimize_images.py
 
-Reads every steam-*.png in static/images/portfolio-src/ and writes
+Reads every steam-*.png and erp-*.png in static/images/portfolio-src/ and writes
 static/images/portfolio/<name>-<width>.webp for each width below.
 """
 
@@ -35,5 +35,6 @@ def convert(path):
 
 if __name__ == "__main__":
     TARGET.mkdir(parents=True, exist_ok=True)
-    for source in sorted(SOURCE.glob("steam-*.png")):
-        convert(source)
+    for prefix in ("steam-", "erp-"):
+        for source in sorted(SOURCE.glob(f"{prefix}*.png")):
+            convert(source)

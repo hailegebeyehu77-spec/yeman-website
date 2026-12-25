@@ -6,7 +6,7 @@ app_name = "website"
 
 urlpatterns = [
     path("", views.home, name="home"),
-    path("portfolio/steam-management-system/", views.steam_project, name="steam_project"),
+    path("portfolio/<slug:slug>/", views.case_study, name="case_study"),
     # Kept for old links and search results; redirects to the About section.
     path("about/", views.about, name="about"),
 ]

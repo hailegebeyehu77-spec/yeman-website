@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 from django.conf import settings
 from django.contrib import messages
 from django.http import (
+    Http404,
     HttpResponse,
     HttpResponsePermanentRedirect,
     HttpResponseRedirect,
@@ -23,6 +24,7 @@ from django.views.decorators.http import require_http_methods, require_safe
 
 from .forms import ContactMessageForm
 from .network import get_client_ip
+from .portfolio import CASE_STUDIES
 from .ratelimit import register_attempt
 
 logger = logging.getLogger(__name__)
@@ -33,11 +35,6 @@ HOME_TITLE = "YEMAN | Software That Works Around Your Business"
 HOME_DESCRIPTION = (
     "YEMAN designs and develops business websites, custom web applications and "
     "management systems shaped around the way your business works."
-)
-CASE_STUDY_TITLE = "Steam Management System case study | YEMAN"
-CASE_STUDY_DESCRIPTION = (
-    "How YEMAN built a private business management system for ADDIS IMPORT PLC: "
-    "projects, customers, payments, inventory and role-based access in one web application."
 )
 
 
@@ -207,13 +204,18 @@ def home(request):
 
 
 @require_safe
-def steam_project(request):
+def case_study(request, slug):
+    case = CASE_STUDIES.get(slug)
+    if case is None:
+        raise Http404("No such case study.")
     return render(
         request,
-        "website/steam_project.html",
+        "website/case_study.html",
         {
-            "page_title": CASE_STUDY_TITLE,
-            "page_description": CASE_STUDY_DESCRIPTION,
+            "page_title": case.page_title,
+            "page_description": case.page_description,
+            "case": case,
+            "related": CASE_STUDIES.get(case.related),
         },
     )
 
