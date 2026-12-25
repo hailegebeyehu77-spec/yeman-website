@@ -16,6 +16,9 @@
     --blue-dark: #174cb0;
     --blue-soft: #e8f0ff;
     --blue-tint: #f3f7ff;
+    --amber: #f59e0b;        /* marks and bars (decorative) */
+    --amber-deep: #b45309;   /* small text on light backgrounds, 4.7:1+ */
+    --amber-bright: #fbbf24; /* text on navy */
     --paper: #f5f7fb;
     --line: #e3e8f0;
     --line-strong: #cfd8e6;
@@ -220,7 +223,7 @@ button {
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--amber-deep);
 }
 
 .kicker::before {
@@ -228,7 +231,7 @@ button {
     width: 22px;
     height: 2px;
     border-radius: 2px;
-    background: currentColor;
+    background: var(--amber);
 }
 
 .kicker--plain::before {
@@ -794,7 +797,7 @@ button {
     font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: var(--blue);
+    color: var(--amber-deep);
     padding-top: 0.2rem;
 }
 
@@ -899,7 +902,7 @@ button {
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #9fb8ff;
+    color: var(--amber-bright);
 }
 
 .case h3 {
@@ -1014,7 +1017,7 @@ button {
     color: var(--ink);
 }
 
-.case--light .case__client { color: var(--blue); }
+.case--light .case__client { color: var(--amber-deep); }
 .case--light h3 { color: var(--navy); }
 .case--light .case__summary { color: var(--text); }
 .case--light .case__facts { border-top-color: var(--line); }
@@ -1921,7 +1924,7 @@ a.channel:hover {
 }
 
 .cta-panel .kicker {
-    color: #9fb8ff;
+    color: var(--amber-bright);
 }
 
 .cta-panel p {
