@@ -1,138 +1,180 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector("#primary-navigation");
+/* YEMAN website: header, mobile menu, reveal-on-scroll and the screenshot gallery. */
+(function () {
+    "use strict";
 
-if (menuToggle && navLinks) {
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    menuToggle.addEventListener("click", function () {
-
-        const isOpen =
-            menuToggle.getAttribute("aria-expanded") === "true";
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(!isOpen)
-        );
-
-        navLinks.classList.toggle("is-open", !isOpen);
-
-    });
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-
-        link.addEventListener("click", function () {
-
-            navLinks.classList.remove("is-open");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-        });
-
-    });
-
-}
-
-
-/* YEMAN PROJECT GALLERY */
-
-document.querySelectorAll("[data-interface-carousel]").forEach(function (carousel) {
-
-    const track = carousel.querySelector("[data-interface-track]");
-    const viewport = carousel.querySelector("[data-interface-viewport]");
-    const previousButton = carousel.querySelector("[data-interface-prev]");
-    const nextButton = carousel.querySelector("[data-interface-next]");
-    const dotsContainer = carousel.querySelector("[data-interface-dots]");
-
-    if (!track || !viewport || !previousButton ||
-        !nextButton || !dotsContainer) {
-        console.error("Gallery controls or track are missing.");
-        return;
+    /* Header shadow once the page scrolls. */
+    var header = document.querySelector("[data-header]");
+    if (header) {
+        var updateHeader = function () {
+            header.classList.toggle("is-scrolled", window.scrollY > 8);
+        };
+        updateHeader();
+        window.addEventListener("scroll", updateHeader, { passive: true });
     }
 
-    const slides = Array.from(
-        track.querySelectorAll(".interface-slide")
-    );
+    /* Mobile menu. */
+    var toggle = document.querySelector("[data-menu-toggle]");
+    var nav = document.querySelector("[data-site-nav]");
+    if (toggle && nav) {
+        var setOpen = function (open) {
+            toggle.setAttribute("aria-expanded", String(open));
+            nav.classList.toggle("is-open", open);
+            document.body.classList.toggle("menu-open", open);
+        };
+        var isOpen = function () {
+            return toggle.getAttribute("aria-expanded") === "true";
+        };
 
-    if (slides.length === 0) {
-        console.error("No gallery slides found.");
-        return;
-    }
-
-    let currentIndex = 0;
-    let startX = 0;
-
-    // Create navigation dots automatically.
-    dotsContainer.innerHTML = "";
-
-    const dots = slides.map(function (slide, index) {
-
-        const dot = document.createElement("button");
-
-        dot.type = "button";
-        dot.setAttribute("aria-label", `Show screenshot ${index + 1}`);
-
-        dotsContainer.appendChild(dot);
-
-        dot.addEventListener("click", function () {
-            showSlide(index);
+        toggle.addEventListener("click", function () {
+            setOpen(!isOpen());
         });
-
-        return dot;
-    });
-
-    // Display the selected screenshot.
-    function showSlide(index) {
-
-        currentIndex = (index + slides.length) % slides.length;
-
-        track.style.transform =
-            `translateX(-${currentIndex * 100}%)`;
-
-        dots.forEach(function (dot, dotIndex) {
-
-            if (dotIndex === currentIndex) {
-                dot.setAttribute("aria-current", "true");
-            } else {
-                dot.removeAttribute("aria-current");
+        nav.addEventListener("click", function (event) {
+            if (event.target.closest("a")) {
+                setOpen(false);
             }
-
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && isOpen()) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        document.addEventListener("click", function (event) {
+            if (isOpen() && !nav.contains(event.target) && !toggle.contains(event.target)) {
+                setOpen(false);
+            }
+        });
+        window.matchMedia("(min-width: 901px)").addEventListener("change", function (event) {
+            if (event.matches) {
+                setOpen(false);
+            }
         });
     }
 
-    // Previous screenshot.
-    previousButton.addEventListener("click", function () {
-        showSlide(currentIndex - 1);
-    });
+    /* Reveal sections as they scroll into view. Elements already on screen
+       are marked visible before the hidden state is switched on, so nothing
+       flashes. */
+    var revealItems = document.querySelectorAll(".reveal");
+    if (revealItems.length && "IntersectionObserver" in window && !reduceMotion) {
+        var viewportHeight = window.innerHeight;
+        revealItems.forEach(function (element) {
+            if (element.getBoundingClientRect().top < viewportHeight) {
+                element.classList.add("is-visible");
+            }
+        });
+        root.classList.add("js-reveal");
 
-    // Next screenshot.
-    nextButton.addEventListener("click", function () {
-        showSlide(currentIndex + 1);
-    });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
 
-    // Keyboard navigation.
-    viewport.addEventListener("keydown", function (event) {
+        revealItems.forEach(function (element) {
+            if (!element.classList.contains("is-visible")) {
+                observer.observe(element);
+            }
+        });
+    }
 
-        if (event.key === "ArrowRight") {
-            showSlide(currentIndex + 1);
+    /* Screenshot gallery. */
+    document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+        var viewport = gallery.querySelector("[data-gallery-viewport]");
+        var track = gallery.querySelector("[data-gallery-track]");
+        var slides = Array.prototype.slice.call(gallery.querySelectorAll("[data-gallery-slide]"));
+        var dotsContainer = gallery.querySelector("[data-gallery-dots]");
+        var status = gallery.querySelector("[data-gallery-status]");
+        var prevButton = gallery.querySelector("[data-gallery-prev]");
+        var nextButton = gallery.querySelector("[data-gallery-next]");
+
+        if (!viewport || !track || slides.length < 2) {
+            return;
         }
 
-        if (event.key === "ArrowLeft") {
-            showSlide(currentIndex - 1);
+        var index = 0;
+        var dots = [];
+
+        if (dotsContainer) {
+            slides.forEach(function (slide, i) {
+                var dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "gallery__dot";
+                dot.setAttribute("role", "tab");
+                var caption = slide.querySelector("figcaption h3");
+                dot.setAttribute("aria-label", "Show " + (caption ? caption.textContent.trim() : "screenshot " + (i + 1)));
+                dot.addEventListener("click", function () {
+                    goTo(i);
+                });
+                dotsContainer.appendChild(dot);
+                dots.push(dot);
+            });
         }
-    });
 
-    // Touch and mouse swipe.
-    viewport.addEventListener("pointerdown", function (event) {
-        startX = event.clientX;
-    });
-
-    viewport.addEventListener("pointerup", function (event) {
-
-        const distance = event.clientX - startX;
-
-        if (Math.abs(distance) > 50) {
-            showSlide(distance < 0 ? currentIndex + 1 : currentIndex - 1);
+        function goTo(nextIndex) {
+            index = (nextIndex + slides.length) % slides.length;
+            track.style.transform = "translateX(-" + index * 100 + "%)";
+            slides.forEach(function (slide, i) {
+                var active = i === index;
+                slide.setAttribute("aria-hidden", String(!active));
+                if (active) {
+                    slide.removeAttribute("inert");
+                } else {
+                    slide.setAttribute("inert", "");
+                }
+            });
+            dots.forEach(function (dot, i) {
+                dot.setAttribute("aria-current", String(i === index));
+            });
+            if (status) {
+                status.textContent = (index + 1) + " / " + slides.length;
+            }
         }
-    });
 
-    showSlide(0);
-});
+        if (prevButton) {
+            prevButton.addEventListener("click", function () {
+                goTo(index - 1);
+            });
+        }
+        if (nextButton) {
+            nextButton.addEventListener("click", function () {
+                goTo(index + 1);
+            });
+        }
+
+        viewport.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                goTo(index - 1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                goTo(index + 1);
+            }
+        });
+
+        var pointerStartX = null;
+        viewport.addEventListener("pointerdown", function (event) {
+            pointerStartX = event.clientX;
+        });
+        viewport.addEventListener("pointerup", function (event) {
+            if (pointerStartX === null) {
+                return;
+            }
+            var delta = event.clientX - pointerStartX;
+            pointerStartX = null;
+            if (Math.abs(delta) > 40) {
+                goTo(delta < 0 ? index + 1 : index - 1);
+            }
+        });
+        viewport.addEventListener("pointercancel", function () {
+            pointerStartX = null;
+        });
+
+        goTo(0);
+    });
+})();

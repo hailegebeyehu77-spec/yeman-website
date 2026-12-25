@@ -38,3 +38,8 @@ media/
 
 # Original portfolio screenshot files
 /static/images/portfolio/Screenshot*.png
+
+# Claude Code local tooling
+.claude/
+static/images/portfolio-src/
+run-prod-mode.sh

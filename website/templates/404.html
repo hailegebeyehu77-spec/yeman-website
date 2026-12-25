@@ -1,0 +1,16 @@
+{% extends "website/base.html" %}
+{% block title %}Page not found | YEMAN{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+    <div class="container error-page__inner">
+        <p class="kicker">Error 404</p>
+        <h1 id="error-title">We can't find that page.</h1>
+        <p class="lead">The address may have changed, or the link you followed may be out of date.</p>
+        <div class="btn-row">
+            <a class="btn btn--primary" href="{% url 'website:home' %}">Go to the homepage</a>
+            <a class="btn btn--secondary" href="{% url 'website:home' %}#contact">Contact YEMAN</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

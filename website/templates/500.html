@@ -1,0 +1,15 @@
+{% extends "website/base.html" %}
+{% block title %}Something went wrong | YEMAN{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+    <div class="container error-page__inner">
+        <p class="kicker">Error 500</p>
+        <h1 id="error-title">Something went wrong on our side.</h1>
+        <p class="lead">We have been notified. Please try again in a moment.</p>
+        <div class="btn-row">
+            <a class="btn btn--primary" href="{% url 'website:home' %}">Go to the homepage</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
