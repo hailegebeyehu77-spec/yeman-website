@@ -1011,6 +1011,12 @@ button {
     position: relative;
     background: #0e1a3a;
 }
+.browser__video {
+    cursor: pointer;
+}
+/* The recording itself pauses and resumes on click or tap. The button stays
+   for keyboard and screen-reader users and is only drawn while it has
+   keyboard focus, so nothing sits on top of the picture. */
 .browser__toggle {
     position: absolute;
     right: 0.75rem;
@@ -1022,18 +1028,16 @@ button {
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: rgba(7, 16, 45, 0.78);
+    background: var(--navy);
     color: var(--white);
     box-shadow: 0 4px 14px rgba(7, 16, 45, 0.35);
     cursor: pointer;
-    opacity: 0.9;
-    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
 }
-.browser__toggle:hover,
 .browser__toggle:focus-visible {
     opacity: 1;
-    transform: scale(1.06);
-    background: var(--navy);
+    pointer-events: auto;
 }
 .browser__toggle svg {
     width: 1.1rem;

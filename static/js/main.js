@@ -107,14 +107,16 @@
         };
         video.addEventListener("play", setState);
         video.addEventListener("pause", setState);
-        toggle.addEventListener("click", function () {
+        var togglePlayback = function () {
             wanted = video.paused;
             if (wanted) {
                 play();
             } else {
                 video.pause();
             }
-        });
+        };
+        toggle.addEventListener("click", togglePlayback);
+        video.addEventListener("click", togglePlayback);
         if ("IntersectionObserver" in window) {
             new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
