@@ -51,6 +51,12 @@ of them. The ones worth knowing:
 Point the service's health check at `/healthz/`; that path is exempt from the
 HTTPS and canonical-host redirects.
 
+The service is a free instance, which sleeps after fifteen idle minutes. The
+workflow `.github/workflows/keep-awake.yml` requests `/healthz/` every ten
+minutes from 06:00 to midnight Addis Ababa time, so daytime visitors do not
+wait for a cold start. The hours are a trade-off against the workspace's 750
+free instance hours a month, which the other free service shares.
+
 ## Brand assets
 
 Favicons, the web-app icons and the social preview image are generated from

@@ -1,0 +1,36 @@
+name: Keep the site awake
+
+# yemantechnology.com runs on a Render free instance, which goes to sleep after
+# fifteen idle minutes; the next visitor then waits on Render's loading page
+# while it starts. This job requests the health check every ten minutes from
+# 06:00 to midnight Addis Ababa time (03:00 to 20:59 UTC), so the site stays
+# awake through the day without using up the workspace's free instance hours,
+# which the other free service in the workspace shares.
+#
+# GitHub runs schedules on a best-effort basis: a delayed run can still let the
+# instance sleep once in a while. GitHub also pauses the schedule when the
+# repository has had no commits for 60 days; any push turns it back on.
+
+on:
+  schedule:
+    - cron: "*/10 3-20 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    name: Request the health check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request /healthz/
+        run: |
+          curl --silent --show-error --fail --output /dev/null \
+            --max-time 90 --retry 3 --retry-delay 15 --retry-all-errors \
+            --write-out 'healthz answered %{http_code} in %{time_total}s\n' \
+            https://yemantechnology.com/healthz/
