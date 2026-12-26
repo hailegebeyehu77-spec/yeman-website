@@ -13,7 +13,10 @@ or real client records.
 
 1. Run the application on this computer with sample data and a demo owner
    account. steam-erp's `./run_local.sh` loads its demo data; the clips on the
-   site used extra fictional projects, stock, production runs and sales on top.
+   site add a year of fictional history on top with the scripts in
+   `steam-erp-demo-data/` and `steam-management-system-demo-data/` (see their
+   READMEs). The figures in the clips come from that data, so re-run the
+   scripts before re-recording.
 2. Tools, once: `npm install playwright && npx playwright install chromium` in a
    scratch folder (set `NODE_PATH` to its `node_modules`), and ffmpeg with
    libx264 (`brew install ffmpeg`, or `pip install imageio-ffmpeg`).
