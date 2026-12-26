@@ -1,0 +1,162 @@
+{
+ "_comment": "Run by scripts/record_tour.js; see scripts/tours/README.md.",
+ "base": "http://127.0.0.1:8000",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "login": {
+  "path": "/accounts/login/",
+  "user": "demo-owner"
+ },
+ "start": "/",
+ "settle": 1500,
+ "steps": [
+  {
+   "name": "dashboard",
+   "move": [
+    700,
+    260
+   ],
+   "ms": 600,
+   "wait": 300
+  },
+  {
+   "hover": {
+    "role": "link",
+    "name": "Still to collect"
+   },
+   "ms": 700,
+   "wait": 900
+  },
+  {
+   "click": {
+    "role": "button",
+    "name": "Projects"
+   },
+   "ms": 700,
+   "wait": 450
+  },
+  {
+   "name": "projects",
+   "click": {
+    "role": "link",
+    "name": "Projects"
+   },
+   "ms": 500,
+   "wait": 1500
+  },
+  {
+   "ms": 700,
+   "wait": 1700,
+   "clickText": "Board",
+   "exact": true
+  },
+  {
+   "name": "project",
+   "click": {
+    "role": "link",
+    "name": "PRJ-S101"
+   },
+   "ms": 700,
+   "wait": 1600
+  },
+  {
+   "scroll": 560,
+   "ms": 1200,
+   "wait": 900
+  },
+  {
+   "click": {
+    "role": "button",
+    "name": "Management"
+   },
+   "ms": 800,
+   "wait": 450
+  },
+  {
+   "name": "approvals",
+   "click": {
+    "role": "link",
+    "name": "Approvals"
+   },
+   "ms": 500,
+   "wait": 1900
+  },
+  {
+   "click": {
+    "role": "button",
+    "name": "Inventory"
+   },
+   "ms": 700,
+   "wait": 450
+  },
+  {
+   "name": "inventory",
+   "click": {
+    "role": "link",
+    "name": "Inventory"
+   },
+   "ms": 500,
+   "wait": 1500
+  },
+  {
+   "scroll": 420,
+   "ms": 1000,
+   "wait": 800
+  },
+  {
+   "click": {
+    "role": "button",
+    "name": "Finance"
+   },
+   "ms": 800,
+   "wait": 450
+  },
+  {
+   "name": "pnl",
+   "click": {
+    "role": "link",
+    "name": "Profit & Loss"
+   },
+   "ms": 500,
+   "wait": 1800
+  },
+  {
+   "scroll": 380,
+   "ms": 900,
+   "wait": 700
+  },
+  {
+   "name": "overview",
+   "click": {
+    "role": "link",
+    "name": "Business Overview"
+   },
+   "ms": 800,
+   "wait": 1900
+  },
+  {
+   "scroll": 360,
+   "ms": 900,
+   "wait": 700
+  },
+  {
+   "name": "dashboard-again",
+   "click": {
+    "role": "link",
+    "name": "Dashboard"
+   },
+   "ms": 800,
+   "wait": 1500
+  },
+  {
+   "move": [
+    700,
+    260
+   ],
+   "ms": 700,
+   "wait": 500
+  }
+ ]
+}

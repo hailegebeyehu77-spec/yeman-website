@@ -1,4 +1,4 @@
-/* YEMAN website: header, mobile menu, reveal-on-scroll and the screenshot gallery. */
+/* YEMAN website: header, mobile menu, reveal-on-scroll, product recordings and the screenshot gallery. */
 (function () {
     "use strict";
 
@@ -82,6 +82,56 @@
             }
         });
     }
+
+    /* Product recordings: play while on screen, pause when scrolled away or
+       when the visitor asks. No autoplay for people who prefer reduced motion
+       or asked their browser to save data. */
+    var saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    document.querySelectorAll("[data-video]").forEach(function (box) {
+        var video = box.querySelector("[data-video-media]");
+        var toggle = box.querySelector("[data-video-toggle]");
+        if (!video || !toggle) {
+            return;
+        }
+        var wanted = !reduceMotion && !saveData;
+        var setState = function () {
+            var playing = !video.paused && !video.ended;
+            box.classList.toggle("is-playing", playing);
+            toggle.setAttribute("aria-label", playing ? "Pause the recording" : "Play the recording");
+        };
+        var play = function () {
+            var attempt = video.play();
+            if (attempt && attempt.catch) {
+                attempt.catch(setState);
+            }
+        };
+        video.addEventListener("play", setState);
+        video.addEventListener("pause", setState);
+        toggle.addEventListener("click", function () {
+            wanted = video.paused;
+            if (wanted) {
+                play();
+            } else {
+                video.pause();
+            }
+        });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        if (wanted) {
+                            play();
+                        }
+                    } else if (!video.paused) {
+                        video.pause();
+                    }
+                });
+            }, { threshold: 0.3 }).observe(box);
+        } else if (wanted) {
+            play();
+        }
+        setState();
+    });
 
     /* Screenshot gallery. */
     document.querySelectorAll("[data-gallery]").forEach(function (gallery) {

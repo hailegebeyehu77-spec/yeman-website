@@ -2,8 +2,9 @@
 
 Each case study is rendered by website/case_study.html and listed in the
 Work section of the homepage, in the footer and in the sitemap. To add a
-project, add a CaseStudy below and its screenshots to static/images/portfolio/
-(see scripts/optimize_images.py).
+project, add a CaseStudy below, its screenshots to static/images/portfolio/
+(see scripts/optimize_images.py) and, for the card on the homepage, a short
+recording to static/videos/portfolio/ (see scripts/tours/README.md).
 """
 
 from dataclasses import dataclass
@@ -25,7 +26,14 @@ ICONS = {
 
 @dataclass(frozen=True)
 class Screen:
-    """One screenshot, stored as <image>-960.webp and <image>-1600.webp."""
+    """One screenshot, stored as <image>-960.webp and <image>-1600.webp.
+
+    A screen with a ``video`` is shown as a short, silent, looping recording
+    instead: static/videos/portfolio/<video>.mp4, with <video>-poster.webp as
+    its first frame. ``width`` and ``height`` then describe the recording and
+    the screenshot stays as the fallback picture. See scripts/tours/README.md
+    for how the recordings are made.
+    """
 
     image: str
     window: str
@@ -34,6 +42,7 @@ class Screen:
     alt: str
     width: int = 1600
     height: int = 920
+    video: str = ""
 
     @property
     def src_960(self):
@@ -42,6 +51,14 @@ class Screen:
     @property
     def src_1600(self):
         return f"images/portfolio/{self.image}-1600.webp"
+
+    @property
+    def video_src(self):
+        return f"videos/portfolio/{self.video}.mp4"
+
+    @property
+    def poster_src(self):
+        return f"videos/portfolio/{self.video}-poster.webp"
 
 
 @dataclass(frozen=True)
@@ -152,6 +169,14 @@ ERP_SCREENS = (
     ),
 )
 
+ERP_TOUR = Screen(
+    "erp-dashboard", "Steam ERP · Dashboard", "A tour of Steam ERP",
+    "The owner dashboard, the projects board, a project page, approvals, inventory, profit and loss and the business overview.",
+    "A short recording of Steam ERP: the owner dashboard, the projects board, a project page, approvals, "
+    "inventory, the profit and loss statement and the business overview",
+    1280, 800, video="steam-erp-tour",
+)
+
 STEAM_ERP = CaseStudy(
     slug="steam-erp",
     name="Steam ERP",
@@ -172,7 +197,7 @@ STEAM_ERP = CaseStudy(
     industry="Steam, sauna and spa solutions",
     project_type="Enterprise resource planning (ERP) system",
     technology="Python, Django, PostgreSQL, JSON API",
-    hero=ERP_SCREENS[0],
+    hero=ERP_TOUR,
     overview_heading=("The whole business,", "in one system."),
     overview=(
         "Steam ERP grew out of the Steam Management System that YEMAN built first for the same client. "
@@ -314,9 +339,11 @@ STEAM_MANAGEMENT_SYSTEM = CaseStudy(
     project_type="Private business management system",
     technology="Python, Django, PostgreSQL",
     hero=Screen(
-        "steam-dashboard", "Steam MS · Dashboard", "Dashboard",
-        "Overview of business activity: projects, payments and stock at a glance.",
-        "Dashboard of the Steam Management System showing projects, payments and stock summaries", 1600, 921,
+        "steam-dashboard", "Steam MS · Dashboard", "A tour of the Steam Management System",
+        "The dashboard, the project list, a project page, payments, inventory, the approval queue and customers.",
+        "A short recording of the Steam Management System: the dashboard, the project list, a project page, "
+        "payments, inventory, the approval queue and the customer list",
+        1280, 800, video="steam-management-system-tour",
     ),
     overview_heading=("A practical solution for", "day-to-day management."),
     overview=(

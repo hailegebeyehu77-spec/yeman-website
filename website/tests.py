@@ -3,6 +3,7 @@
 from unittest.mock import patch
 
 from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.core.cache import cache
 from django.test import Client, RequestFactory, TestCase, override_settings
 from django.urls import reverse
@@ -45,6 +46,17 @@ class PageTests(WebsiteTestCase):
         self.assertContains(response, "application/ld+json")
         self.assertContains(response, '"@type": "Organization"')
         self.assertContains(response, '<link rel="canonical" href="https://yemantechnology.com/">', html=False)
+
+    def test_work_cards_show_recordings_with_posters(self):
+        response = self.client.get(reverse("website:home"))
+        self.assertContains(response, "data-video-toggle", count=len(CASE_STUDIES))
+        for case in CASE_STUDIES.values():
+            with self.subTest(case=case.slug):
+                self.assertTrue(case.hero.video, "the homepage card needs a recording")
+                self.assertContains(response, f'poster="{settings.STATIC_URL}{case.hero.poster_src}"')
+                self.assertContains(response, f'<source src="{settings.STATIC_URL}{case.hero.video_src}" type="video/mp4">')
+                for path in (case.hero.video_src, case.hero.poster_src, case.hero.src_1600):
+                    self.assertTrue(finders.find(path), f"missing static file {path}")
 
     def test_home_accepts_head_requests(self):
         self.assertEqual(self.client.head(reverse("website:home")).status_code, 200)

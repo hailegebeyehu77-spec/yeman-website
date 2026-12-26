@@ -1,0 +1,113 @@
+{
+ "_comment": "Run by scripts/record_tour.js; see scripts/tours/README.md.",
+ "base": "http://127.0.0.1:8000",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "login": {
+  "path": "/accounts/login/",
+  "user": "demo-owner"
+ },
+ "start": "/",
+ "settle": 1500,
+ "steps": [
+  {
+   "name": "dashboard",
+   "move": [
+    760,
+    300
+   ],
+   "ms": 600,
+   "wait": 700
+  },
+  {
+   "name": "projects",
+   "click": {
+    "role": "link",
+    "name": "Projects"
+   },
+   "ms": 700,
+   "wait": 1500
+  },
+  {
+   "scroll": 260,
+   "ms": 800,
+   "wait": 500
+  },
+  {
+   "name": "project",
+   "click": "a[href='/projects/5/']",
+   "ms": 700,
+   "wait": 1500
+  },
+  {
+   "scroll": 520,
+   "ms": 1100,
+   "wait": 900
+  },
+  {
+   "name": "payments",
+   "click": {
+    "role": "link",
+    "name": "Payments"
+   },
+   "ms": 800,
+   "wait": 1500
+  },
+  {
+   "scroll": 300,
+   "ms": 800,
+   "wait": 600
+  },
+  {
+   "name": "inventory",
+   "click": {
+    "role": "link",
+    "name": "Inventory"
+   },
+   "ms": 800,
+   "wait": 1500
+  },
+  {
+   "scroll": 320,
+   "ms": 900,
+   "wait": 600
+  },
+  {
+   "name": "approvals",
+   "click": {
+    "role": "link",
+    "name": "Approvals"
+   },
+   "ms": 800,
+   "wait": 1800
+  },
+  {
+   "name": "customers",
+   "click": {
+    "role": "link",
+    "name": "Customers"
+   },
+   "ms": 700,
+   "wait": 1400
+  },
+  {
+   "name": "dashboard-again",
+   "click": {
+    "role": "link",
+    "name": "Dashboard"
+   },
+   "ms": 800,
+   "wait": 1500
+  },
+  {
+   "move": [
+    760,
+    300
+   ],
+   "ms": 700,
+   "wait": 500
+  }
+ ]
+}

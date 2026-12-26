@@ -1001,9 +1001,53 @@ button {
     color: var(--muted);
 }
 
-.browser img {
+.browser img,
+.browser video {
+    display: block;
     width: 100%;
     height: auto;
+}
+.browser__stage {
+    position: relative;
+    background: #0e1a3a;
+}
+.browser__toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(7, 16, 45, 0.78);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(7, 16, 45, 0.35);
+    cursor: pointer;
+    opacity: 0.9;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+.browser__toggle:hover,
+.browser__toggle:focus-visible {
+    opacity: 1;
+    transform: scale(1.06);
+    background: var(--navy);
+}
+.browser__toggle svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+.browser__icon-play {
+    margin-left: 2px;
+}
+.browser__icon-pause,
+.is-playing .browser__icon-play {
+    display: none;
+}
+.is-playing .browser__icon-pause {
+    display: block;
 }
 
 .case-list {
