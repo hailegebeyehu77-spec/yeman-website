@@ -12,10 +12,12 @@
             <span aria-current="page">{{ case.name }}</span>
         </nav>
 
-        <div class="project-hero__grid">
+        <div class="project-hero__head">
             <div>
                 <p class="kicker">Case study · {{ case.status }}</p>
                 <h1 id="project-title">{{ case.title_start }} <span>{{ case.title_accent }}</span></h1>
+            </div>
+            <div class="project-hero__aside">
                 <p class="lead">{{ case.lead }}</p>
                 <div class="btn-row">
                     <a class="btn btn--primary btn--lg" href="{% url 'website:home' %}#contact">Discuss a similar project
@@ -24,7 +26,10 @@
                     <a class="btn btn--secondary btn--lg" href="#interface">View the interface</a>
                 </div>
             </div>
-            {% include "website/_screen.html" with screen=case.hero sizes="(min-width: 980px) 540px, 92vw" eager=True %}
+        </div>
+
+        <div class="project-hero__stage">
+            {% include "website/_screen.html" with screen=case.hero sizes="(min-width: 1180px) 1100px, 92vw" eager=True %}
         </div>
 
         <dl class="facts">
@@ -50,7 +55,32 @@
     </div>
 </section>
 
-<section class="section section--paper" aria-labelledby="client-title">
+{% if case.highlights %}
+<section class="section section--paper" aria-labelledby="highlights-title">
+    <div class="container">
+        <div class="section-head">
+            <p class="kicker">Inside the system</p>
+            <h2 id="highlights-title">{{ case.highlights_heading.0 }} <span>{{ case.highlights_heading.1 }}</span></h2>
+            <p>{{ case.highlights_intro }}</p>
+        </div>
+        <div class="tiles">
+            {% for tile in case.highlights %}
+            <a class="tile reveal{% cycle '' ' reveal--delay-1' ' reveal--delay-2' %}" href="#interface" data-slide="{{ tile.slide }}">
+                <span class="tile__media">
+                    <img src="{% static tile.src_640 %}" srcset="{% static tile.src_640 %} 640w, {% static tile.src_1280 %} 1280w" sizes="(min-width: 980px) 360px, (min-width: 760px) 45vw, 92vw" width="1280" height="800" loading="lazy" decoding="async" alt="{{ tile.alt }}">
+                </span>
+                <span class="tile__body">
+                    <strong>{{ tile.title }}</strong>
+                    <small>{{ tile.text }}</small>
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="client-title">
     <div class="container project-overview">
         <div>
             <div class="section-head">

@@ -5,6 +5,11 @@
   "width": 1440,
   "height": 900
  },
+ "scale": 3,
+ "slow": 2,
+ "format": "jpeg",
+ "quality": 92,
+ "badge": "Demo data · fictional company",
  "login": {
   "path": "/accounts/login/",
   "user": "demo-owner"

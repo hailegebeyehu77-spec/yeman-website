@@ -1,4 +1,4 @@
-/* YEMAN website: header, mobile menu, reveal-on-scroll, product recordings and the screenshot gallery. */
+/* YEMAN website: header, mobile menu, reveal-on-scroll, product recordings, highlight tiles and the screenshot gallery. */
 (function () {
     "use strict";
 
@@ -85,13 +85,28 @@
 
     /* Product recordings: play while on screen, pause when scrolled away or
        when the visitor asks. No autoplay for people who prefer reduced motion
-       or asked their browser to save data. */
-    var saveData = Boolean(navigator.connection && navigator.connection.saveData);
+       or asked their browser to save data. Each recording exists twice: the
+       standard file suits phones and small windows; the 4K file is used when
+       the recording is drawn on at least 1000 device pixels of a screen wider
+       than a phone, unless the visitor saves data or is on a slow connection. */
+    var connection = navigator.connection || {};
+    var saveData = Boolean(connection.saveData);
+    var slowConnection = /(^|-)(2g|3g)$/.test(connection.effectiveType || "");
+    var wantsHd = function (video) {
+        var devicePixels = (video.getBoundingClientRect().width || 0) * (window.devicePixelRatio || 1);
+        return !saveData && !slowConnection && window.screen.width >= 900 && devicePixels >= 1000;
+    };
     document.querySelectorAll("[data-video]").forEach(function (box) {
         var video = box.querySelector("[data-video-media]");
         var toggle = box.querySelector("[data-video-toggle]");
         if (!video || !toggle) {
             return;
+        }
+        var hdSource = video.getAttribute("data-video-hd");
+        var source = video.querySelector("source");
+        if (hdSource && source && wantsHd(video)) {
+            source.src = hdSource;
+            video.load();
         }
         var wanted = !reduceMotion && !saveData;
         var setState = function () {
@@ -225,6 +240,16 @@
         });
         viewport.addEventListener("pointercancel", function () {
             pointerStartX = null;
+        });
+
+        /* The highlight tiles above the gallery open their screenshot. */
+        document.querySelectorAll("[data-slide]").forEach(function (link) {
+            link.addEventListener("click", function () {
+                var target = parseInt(link.getAttribute("data-slide"), 10);
+                if (!isNaN(target)) {
+                    goTo(target);
+                }
+            });
         });
 
         goTo(0);

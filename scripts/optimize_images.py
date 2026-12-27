@@ -5,8 +5,10 @@ project root with Pillow installed:
 
     .venv/bin/python scripts/optimize_images.py
 
-Reads every steam-*.png and erp-*.png in static/images/portfolio-src/ and writes
-static/images/portfolio/<name>-<width>.webp for each width below.
+Reads every steam-*.png and erp-*.png in static/images/portfolio-src/ (taken
+by scripts/shoot_screens.js at three device pixels per CSS pixel) and writes
+static/images/portfolio/<name>-<width>.webp for each width below; the 3200 px
+file serves large, sharp screens.
 """
 
 from pathlib import Path
@@ -16,7 +18,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "static" / "images" / "portfolio-src"
 TARGET = ROOT / "static" / "images" / "portfolio"
-WIDTHS = (960, 1600)
+WIDTHS = (960, 1600, 3200)
 QUALITY = 80
 
 

@@ -6,5 +6,6 @@ superuser `demo-owner` with the OWNER role, and these scripts, in this order:
 
     manage.py shell < seed.py          # customers, projects, payments, workers, stock, purchases
     manage.py shell < scale.py         # a year and a half of history: 68 projects, purchases, issues
+    manage.py shell < ../rename_fictional.py   # invented names for customers that could be read as real businesses
 
 Everything they create is fictional. Never run them against a real database.

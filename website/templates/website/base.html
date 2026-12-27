@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicons/apple-touch-icon.png' %}">
     <link rel="manifest" href="{% url 'webmanifest' %}">
 
-    {% if preload_hero %}<link rel="preload" as="image" href="{% static 'images/yeman-branded-workspace.webp' %}" fetchpriority="high">{% endif %}
+    {% if preload_hero %}<link rel="preload" as="image" href="{% static case_studies.0.hero.poster_src %}" fetchpriority="high">{% endif %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <script type="application/ld+json">{{ organization_jsonld }}</script>
     {% block head %}{% endblock %}

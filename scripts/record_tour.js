@@ -1,4 +1,4 @@
-// Record a scripted tour of a web application as lossless frames, using Chrome's
+// Record a scripted tour of a web application as frames, using Chrome's
 // screencast, for the product recordings on the homepage (see scripts/tours/README.md).
 //
 // Usage: node scripts/record_tour.js <tour.json> <out dir>
@@ -7,71 +7,28 @@
 //   CHROME_EXE          optional Chromium binary; Playwright's own is used otherwise
 // Then: python3 scripts/encode_tour.py <out dir> static/videos/portfolio/<name>.mp4
 // tour.json: { "base": "http://127.0.0.1:8020", "viewport": {"width":1440,"height":900},
+//   "scale": 3,     device pixels per CSS pixel: 3 gives 4320x2700 frames from 1440x900. Chrome's screencast
+//                   cannot exceed the CSS size, so a scale above 1 takes full screenshots instead, several
+//                   at a time ("lanes", 4 by default, about 16 a second together); "slow" makes up the rest:
+//   "slow": 2,      run the tour in slow motion (all pauses, cursor moves and CSS animations twice as slow)
+//                   so the frames play back at 30 frames a second; encode_tour.py speeds them up again
+//   "format": "jpeg", "quality": 92,   frame format; "png" is lossless but slow at high scales
+//   "badge": "Demo data · fictional company",   a pill drawn in the bottom-right corner of every frame
 //   "login": {"path":"/accounts/login/","user":"demo-owner","pwFile":"...","userSel":"input[name=username]","passSel":"input[name=password]"},
 //   "start": "/", "steps": [ ... ] }
 // step: {"goto":"/path"} | {"click":"css"} | {"clickText":"Board"} | {"hover":"css"} | {"scroll":600,"ms":900}
 //     | {"pause":1200} | {"move":[x,y]} | {"dump":true} | {"type":"text","sel":"css"} | {"screenshot":"name"}
+// "click" and "hover" also take {"role":"link","name":"Projects"} (an accessible role and name).
 // Each step may add "wait": ms (after the action) and "name": a label printed with its start time.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-
-const CURSOR_SCRIPT = `
-(() => {
-  if (window.top !== window) return;
-  const KEY = "__rec_cursor";
-  let pos = { x: 720, y: 450 };
-  try { const s = sessionStorage.getItem(KEY); if (s) pos = JSON.parse(s); } catch (e) {}
-  function make() {
-    if (document.getElementById("__rec_cur")) return;
-    const el = document.createElement("div");
-    el.id = "__rec_cur";
-    const st = el.style;
-    st.position = "fixed"; st.left = "0"; st.top = "0"; st.width = "22px"; st.height = "22px";
-    st.marginLeft = "-11px"; st.marginTop = "-11px"; st.borderRadius = "50%";
-    st.background = "rgba(11, 27, 64, 0.55)"; st.border = "2px solid #fff";
-    st.boxShadow = "0 2px 10px rgba(0,0,0,0.35)"; st.pointerEvents = "none"; st.zIndex = "2147483647";
-    st.transform = "translate(" + pos.x + "px," + pos.y + "px)";
-    st.transition = "opacity 120ms";
-    (document.body || document.documentElement).appendChild(el);
-    return el;
-  }
-  function pulse() {
-    const ring = document.createElement("div");
-    const st = ring.style;
-    st.position = "fixed"; st.left = "0"; st.top = "0"; st.width = "22px"; st.height = "22px";
-    st.marginLeft = "-11px"; st.marginTop = "-11px"; st.borderRadius = "50%";
-    st.border = "2px solid rgba(11, 27, 64, 0.9)"; st.pointerEvents = "none"; st.zIndex = "2147483646";
-    st.transform = "translate(" + pos.x + "px," + pos.y + "px)";
-    (document.body || document.documentElement).appendChild(ring);
-    const anim = ring.animate(
-      [{ transform: "translate(" + pos.x + "px," + pos.y + "px) scale(1)", opacity: 0.9 },
-       { transform: "translate(" + pos.x + "px," + pos.y + "px) scale(2.6)", opacity: 0 }],
-      { duration: 420, easing: "ease-out" });
-    anim.onfinish = () => ring.remove();
-  }
-  window.addEventListener("mousemove", (e) => {
-    pos = { x: e.clientX, y: e.clientY };
-    try { sessionStorage.setItem(KEY, JSON.stringify(pos)); } catch (err) {}
-    const el = document.getElementById("__rec_cur") || make();
-    if (el) el.style.transform = "translate(" + pos.x + "px," + pos.y + "px)";
-  }, true);
-  window.addEventListener("mousedown", () => {
-    const el = document.getElementById("__rec_cur") || make();
-    if (el) el.style.transform = "translate(" + pos.x + "px," + pos.y + "px) scale(0.8)";
-    pulse();
-  }, true);
-  window.addEventListener("mouseup", () => {
-    const el = document.getElementById("__rec_cur") || make();
-    if (el) el.style.transform = "translate(" + pos.x + "px," + pos.y + "px)";
-  }, true);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", make); else make();
-})();
-`;
+const { CURSOR_SCRIPT, badgeScript } = require("./tour_overlays");
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let SLOW = 1; // set from the tour once recording starts; every pause is multiplied by it
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms * SLOW));
 
 async function main() {
   const [tourFile, outDir] = process.argv.slice(2);
@@ -81,14 +38,17 @@ async function main() {
   fs.mkdirSync(framesDir, { recursive: true });
   for (const f of fs.readdirSync(framesDir)) fs.unlinkSync(path.join(framesDir, f));
 
+  const viewport = tour.viewport || { width: 1440, height: 900 };
+  const scale = tour.scale || 1;
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXE || undefined, headless: true });
   const context = await browser.newContext({
-    viewport: tour.viewport || { width: 1440, height: 900 },
-    deviceScaleFactor: 1,
+    viewport,
+    deviceScaleFactor: scale,
     locale: tour.locale || "en-GB",
     timezoneId: tour.timezone || "Africa/Addis_Ababa",
   });
   await context.addInitScript(CURSOR_SCRIPT);
+  if (tour.badge) await context.addInitScript(badgeScript(tour.badge));
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   const base = (process.env.TOUR_BASE || tour.base).replace(/\/$/, "");
@@ -114,23 +74,75 @@ async function main() {
   await page.mouse.move(cur.x, cur.y);
   await sleep(tour.settle || 1200);
 
-  // Frames.
+  // Frames. At scale 1 Chrome's screencast delivers a frame whenever the page
+  // changes. Above 1 the screencast is capped at the CSS size, so full
+  // screenshots are taken in a loop instead, with the tour slowed down.
   const frames = [];
   let tooSlow = 0;
   const cdp = await context.newCDPSession(page);
   const t0 = Date.now() / 1000;
-  cdp.on("Page.screencastFrame", async (ev) => {
-    const ts = (ev.metadata && ev.metadata.timestamp) ? ev.metadata.timestamp : Date.now() / 1000;
-    const idx = frames.length;
-    const file = path.join(framesDir, "f" + String(idx).padStart(6, "0") + "." + (tour.format === "jpeg" ? "jpg" : "png"));
-    frames.push({ file, t: ts });
-    fs.writeFile(file, Buffer.from(ev.data, "base64"), () => {});
-    try { await cdp.send("Page.screencastFrameAck", { sessionId: ev.sessionId }); } catch (e) { tooSlow++; }
-  });
-  await cdp.send("Page.startScreencast", {
-    format: tour.format || "png", quality: 92, everyNthFrame: 1,
-    maxWidth: (tour.viewport || {}).width || 1440, maxHeight: (tour.viewport || {}).height || 900,
-  });
+  const format = tour.format || (scale > 1 ? "jpeg" : "png");
+  const quality = tour.quality || 92;
+  const ext = format === "jpeg" ? "jpg" : "png";
+  const slow = scale > 1 ? (tour.slow || 2) : (tour.slow || 1);
+  const lanes = scale > 1 ? (tour.lanes || 4) : 1;
+  if (slow !== 1) {
+    await cdp.send("Animation.enable");
+    const slowAnimations = () => cdp.send("Animation.setPlaybackRate", { playbackRate: 1 / slow }).catch(() => {});
+    await slowAnimations();
+    page.on("framenavigated", (frame) => { if (frame === page.mainFrame()) slowAnimations(); });
+  }
+  SLOW = slow;
+  let capturing = true;
+  let captureLoop = Promise.resolve();
+  if (scale > 1) {
+    // Only a clip with "scale" returns the frame at device resolution.
+    const clip = { x: 0, y: 0, width: viewport.width, height: viewport.height, scale };
+    let count = 0;
+    let stalled = 0;
+    const CAPTURE_TIMEOUT = 10000;
+    const lane = async () => {
+      while (capturing) {
+        const ts = Date.now() / 1000;
+        try {
+          // The clip is in document coordinates, so it must follow the page's scroll
+          // position; a fixed clip comes back shifted once the page has scrolled.
+          const metrics = await cdp.send("Page.getLayoutMetrics");
+          const view = metrics.cssVisualViewport || metrics.visualViewport;
+          const where = { ...clip, x: view.pageX, y: view.pageY };
+          const shot = await Promise.race([
+            cdp.send("Page.captureScreenshot", { format, quality: format === "jpeg" ? quality : undefined, clip: where }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("capture stalled for " + CAPTURE_TIMEOUT / 1000 + "s")), CAPTURE_TIMEOUT)),
+          ]);
+          stalled = 0;
+          const file = path.join(framesDir, "f" + String(count++).padStart(6, "0") + "." + ext);
+          frames.push({ file, t: ts });
+          fs.writeFile(file, Buffer.from(shot.data, "base64"), () => {});
+        } catch (e) {
+          tooSlow++;
+          if (tooSlow < 3) console.log("capture failed:", String(e.message).split("\n")[0]);
+          if (/stalled/.test(String(e.message)) && ++stalled >= 3) {
+            console.error("The page stopped rendering; giving up on this recording.");
+            process.exit(2);
+          }
+          await new Promise((r) => setTimeout(r, 20));
+        }
+      }
+    };
+    captureLoop = Promise.all(Array.from({ length: lanes }, lane));
+  } else {
+    cdp.on("Page.screencastFrame", async (ev) => {
+      const ts = (ev.metadata && ev.metadata.timestamp) ? ev.metadata.timestamp : Date.now() / 1000;
+      const idx = frames.length;
+      const file = path.join(framesDir, "f" + String(idx).padStart(6, "0") + "." + ext);
+      frames.push({ file, t: ts });
+      fs.writeFile(file, Buffer.from(ev.data, "base64"), () => {});
+      try { await cdp.send("Page.screencastFrameAck", { sessionId: ev.sessionId }); } catch (e) { tooSlow++; }
+    });
+    await cdp.send("Page.startScreencast", {
+      format, quality, everyNthFrame: 1, maxWidth: viewport.width, maxHeight: viewport.height,
+    });
+  }
 
   async function moveTo(x, y, ms) {
     const steps = Math.max(8, Math.round((ms || 450) / 16));
@@ -157,6 +169,7 @@ async function main() {
   }
   const marks = [];
   const started = Date.now();
+  let failed = 0;
   for (const step of tour.steps) {
     const at = (Date.now() - started) / 1000;
     if (step.name) marks.push({ name: step.name, t: at });
@@ -201,19 +214,26 @@ async function main() {
         await page.screenshot({ path: path.join(outDir, step.screenshot + ".png") });
       }
     } catch (error) {
+      failed++;
       console.log("step failed:", JSON.stringify(step), "-", String(error.message).split("\n")[0]);
     }
     if (step.pause) await sleep(step.pause);
     if (step.wait) await sleep(step.wait);
-    console.log(((Date.now() - started) / 1000).toFixed(1).padStart(6) + "s  " + (step.name || "") + "  " + JSON.stringify(step).slice(0, 90));
+    console.log(((Date.now() - started) / 1000 / slow).toFixed(1).padStart(6) + "s  " + (step.name || "") + "  " + JSON.stringify(step).slice(0, 90));
   }
   await sleep(300);
-  await cdp.send("Page.stopScreencast").catch(() => {});
-  await sleep(400);
+  capturing = false;
+  await captureLoop;
+  if (scale === 1) await cdp.send("Page.stopScreencast").catch(() => {});
+  await new Promise((r) => setTimeout(r, 400));
+  frames.sort((a, b) => a.t - b.t);
   const first = frames.length ? frames[0].t : t0;
   const list = frames.map((f) => ({ file: path.basename(f.file), t: +(f.t - first).toFixed(4) }));
-  fs.writeFileSync(path.join(outDir, "frames.json"), JSON.stringify({ frames: list, marks, tooSlow, viewport: tour.viewport }, null, 1));
-  console.log("frames:", frames.length, "duration:", list.length ? list[list.length - 1].t.toFixed(1) + "s" : "0", "ack-misses:", tooSlow);
+  const marksOut = marks.map((m) => ({ name: m.name, t: +(m.t / slow).toFixed(2) }));
+  fs.writeFileSync(path.join(outDir, "frames.json"), JSON.stringify({ frames: list, marks: marksOut, tooSlow, viewport, scale, speed: slow, failed }, null, 1));
+  const dur = list.length ? list[list.length - 1].t : 0;
+  console.log("frames:", frames.length, "clip:", (dur / slow).toFixed(1) + "s", "rate:", dur ? (frames.length / dur * slow).toFixed(1) + " fps in the clip" : "-",
+    "capture errors:", tooSlow, "failed steps:", failed);
   await browser.close();
 }
 main().catch((e) => { console.error(e); process.exit(1); });

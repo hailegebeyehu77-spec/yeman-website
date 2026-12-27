@@ -1,0 +1,16 @@
+{
+ "_comment": "Run by scripts/shoot_screens.js; see scripts/tours/README.md.",
+ "base": "http://127.0.0.1:8021",
+ "viewport": {"width": 1600, "height": 920},
+ "scale": 3,
+ "badge": "Demo data · fictional customers",
+ "login": {"path": "/accounts/login/", "user": "demo-owner"},
+ "pages": [
+  {"name": "steam-dashboard", "path": "/", "wait": 1200},
+  {"name": "steam-customers", "path": "/customers/", "wait": 900},
+  {"name": "steam-interface-1", "path": "/projects/", "wait": 900},
+  {"name": "steam-interface-2", "path": "/projects/5/", "wait": 900},
+  {"name": "steam-interface-3", "path": "/projects/payments/", "wait": 900},
+  {"name": "steam-interface-4", "path": "/projects/approvals/", "wait": 900}
+ ]
+}

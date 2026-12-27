@@ -26,13 +26,15 @@ ICONS = {
 
 @dataclass(frozen=True)
 class Screen:
-    """One screenshot, stored as <image>-960.webp and <image>-1600.webp.
+    """One screenshot, stored as <image>-960.webp, -1600.webp and -3200.webp.
 
     A screen with a ``video`` is shown as a short, silent, looping recording
-    instead: static/videos/portfolio/<video>.mp4, with <video>-poster.webp as
-    its first frame. ``width`` and ``height`` then describe the recording and
-    the screenshot stays as the fallback picture. See scripts/tours/README.md
-    for how the recordings are made.
+    instead: static/videos/portfolio/<video>.mp4 (1728 px wide, for phones and
+    small windows), <video>-hd.mp4 (3840 px wide, chosen by static/js/main.js
+    on large, sharp screens) and <video>-poster.webp as its first frame.
+    ``width`` and ``height`` then describe the recording and the screenshot
+    stays as the fallback picture. See scripts/tours/README.md for how the
+    recordings are made.
     """
 
     image: str
@@ -53,8 +55,16 @@ class Screen:
         return f"images/portfolio/{self.image}-1600.webp"
 
     @property
+    def src_3200(self):
+        return f"images/portfolio/{self.image}-3200.webp"
+
+    @property
     def video_src(self):
         return f"videos/portfolio/{self.video}.mp4"
+
+    @property
+    def video_hd_src(self):
+        return f"videos/portfolio/{self.video}-hd.mp4"
 
     @property
     def poster_src(self):
@@ -76,6 +86,30 @@ class Feature:
 class Item:
     label: str
     value: str
+
+
+@dataclass(frozen=True)
+class Tile:
+    """A close crop of one screen, cut by scripts/crop_tiles.py.
+
+    Shown in the highlights grid of a case study; ``slide`` is the index of
+    the matching screenshot in the gallery, which opens when the tile is
+    clicked.
+    """
+
+    image: str
+    title: str
+    text: str
+    alt: str
+    slide: int = 0
+
+    @property
+    def src_640(self):
+        return f"images/portfolio/tiles/{self.image}-640.webp"
+
+    @property
+    def src_1280(self):
+        return f"images/portfolio/tiles/{self.image}-1280.webp"
 
 
 @dataclass(frozen=True)
@@ -113,6 +147,9 @@ class CaseStudy:
     related: str = ""
     related_text: str = ""
     priority: float = 0.8
+    highlights: tuple = ()
+    highlights_heading: tuple = ("Six screens that show", "how it works.")
+    highlights_intro: str = ""
 
 
 ADDIS_SPA_WORKS = (
@@ -204,7 +241,8 @@ STEAM_ERP = CaseStudy(
         "As the company grew, the system grew with it: quotations and invoices with VAT, stock in several "
         "stores with moving-average costing, purchasing with three-way matching, attendance and payroll, "
         "a double-entry ledger with financial statements, and a business overview that brings it all "
-        "together. Six roles each see only their own work, and the owner approves what matters."
+        "together. Invoices and VAT reports are prepared inside the system for the company's own records. "
+        "Six roles each see only their own work, and the owner approves what matters."
     ),
     summary=(
         Item("Project type", "Enterprise resource planning system"),
@@ -224,8 +262,8 @@ STEAM_ERP = CaseStudy(
         Item("YEMAN's contribution", "Full ERP design, development and ongoing support"),
     ),
     gallery_intro=(
-        "The main screens of the system, signed in as the owner. They show a demonstration dataset, "
-        "not client records."
+        "The main screens of the system, signed in as the owner. They show Demo Steam Works PLC, a "
+        "fictional company with invented customers and figures, not the client's records."
     ),
     screens=ERP_SCREENS,
     features=(
@@ -283,38 +321,57 @@ STEAM_ERP = CaseStudy(
         "Steam ERP grew out of the Steam Management System, the first system YEMAN built for the same client."
     ),
     priority=0.9,
+    highlights=(
+        Tile("hl-erp-dashboard", "Owner dashboard", "Customers, projects, money received and still to collect, with every app one click away.",
+             "Steam ERP owner dashboard with key figures and app tiles", 0),
+        Tile("hl-erp-board", "Projects board", "Every job by stage, from deposit received to completed.",
+             "Projects board with cards in columns for each stage", 2),
+        Tile("hl-erp-approvals", "Approvals", "Purchases, material issues, stock adjustments and expenses wait for the owner.",
+             "Approval dashboard with queues of pending requests", 4),
+        Tile("hl-erp-inventory", "Inventory", "Stock, minimums, value and low-stock warnings per material.",
+             "Inventory page with totals and a table of materials", 5),
+        Tile("hl-erp-pnl", "Profit and loss", "Income, costs and net profit for any period, straight from the ledger.",
+             "Profit and loss statement with income, expenses and net profit", 6),
+        Tile("hl-erp-payroll", "Payroll", "Pay worked out from attendance and contracts, with tax and pension.",
+             "Payroll run listing workers with gross pay, tax, pension and net pay", 7),
+    ),
+    highlights_heading=("Six screens that show", "how it works."),
+    highlights_intro=(
+        "Close-ups from the system, cut from the same fictional demonstration company. Open one to see "
+        "the full screen in the gallery below."
+    ),
 )
 
 SMS_SCREENS = (
     Screen(
         "steam-dashboard", "Steam MS · Dashboard", "Dashboard",
         "Overview of business activity: projects, payments and stock at a glance.",
-        "Dashboard with summary cards for projects, payments and stock", 1600, 921,
+        "Dashboard with summary cards for projects, payments and stock",
     ),
     Screen(
         "steam-customers", "Steam MS · Customers", "Customer management",
         "Customer records with contact details and addresses in one list.",
-        "Customer list with name, phone number, email and address columns", 1600, 906,
+        "Customer list with name, phone number, email and address columns",
     ),
     Screen(
         "steam-interface-1", "Steam MS · Projects", "Projects",
         "Every project with its type, order and delivery dates, status and total price.",
-        "Projects table with project number, customer, type, order and delivery dates, status and total price", 1600, 916,
+        "Projects table with project number, customer, type, order and delivery dates, status and total price",
     ),
     Screen(
         "steam-interface-2", "Steam MS · Project details", "Project details",
         "Price, payments received, remaining balance, material and labour costs and the estimated profit of each project.",
-        "Project details page with price, payments received, remaining balance, costs, materials used, labour and payments", 1600, 918,
+        "Project details page with price, payments received, remaining balance, costs, materials used, labour and payments",
     ),
     Screen(
         "steam-interface-3", "Steam MS · Payments", "Payments",
         "All customer payments by stage: deposit, construction and final payments, with totals.",
-        "Payments page with totals by stage and a table of customer payments", 1600, 921,
+        "Payments page with totals by stage and a table of customer payments",
     ),
     Screen(
         "steam-interface-4", "Steam MS · Approvals", "Approvals",
         "The owner's approval queue for purchases, material issues, stock adjustments and project expenses.",
-        "Approval dashboard listing pending purchases, material issues, stock adjustments and project expenses", 1600, 926,
+        "Approval dashboard listing pending purchases, material issues, stock adjustments and project expenses",
     ),
 )
 
@@ -367,7 +424,10 @@ STEAM_MANAGEMENT_SYSTEM = CaseStudy(
         Item("Business services", "Sauna design, installation and maintenance"),
         Item("YEMAN's contribution", "Custom business management system development"),
     ),
-    gallery_intro="The main screens of the application. Names and figures shown are sample data.",
+    gallery_intro=(
+        "The main screens of the application, filled with fictional sample data: the customers, projects "
+        "and figures are invented."
+    ),
     screens=SMS_SCREENS,
     features=(
         Feature(
@@ -420,6 +480,25 @@ STEAM_MANAGEMENT_SYSTEM = CaseStudy(
     related_text=(
         "The Steam Management System later grew into Steam ERP, a complete resource-planning system for "
         "the same client."
+    ),
+    highlights=(
+        Tile("hl-sms-dashboard", "Dashboard", "Projects, payments and stock at a glance.",
+             "Dashboard with summary cards for projects, payments and stock", 0),
+        Tile("hl-sms-customers", "Customers", "Contact details and addresses in one list.",
+             "Customer list with name, phone, email and address columns", 1),
+        Tile("hl-sms-projects", "Projects", "Type, order and delivery dates, status and price per project.",
+             "Projects table with dates, status and total price", 2),
+        Tile("hl-sms-project", "Project details", "Price, payments, balance, costs and estimated profit.",
+             "Project details page with payments, costs and profit", 3),
+        Tile("hl-sms-payments", "Payments", "Deposit, construction and final payments with totals.",
+             "Payments page with totals by stage and a table of payments", 4),
+        Tile("hl-sms-approvals", "Approvals", "The owner's queue for purchases, issues, adjustments and expenses.",
+             "Approval dashboard listing pending requests", 5),
+    ),
+    highlights_heading=("Six screens that show", "the daily work."),
+    highlights_intro=(
+        "Close-ups from the application, filled with fictional sample data. Open one to see the full "
+        "screen in the gallery below."
     ),
 )
 

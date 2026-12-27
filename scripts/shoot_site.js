@@ -1,0 +1,27 @@
+// Takes one 4800x2760 still of a page of this website, for the "Business
+// websites" tile cut by scripts/crop_tiles.py.
+//
+//   NODE_PATH=<folder with playwright> node scripts/shoot_site.js http://127.0.0.1:8010/ static/images/portfolio-src/site-home.png
+//
+//   CHROME_EXE   optional Chromium binary; Playwright's own is used otherwise
+const { chromium } = require("playwright");
+
+(async () => {
+  const [url, out] = process.argv.slice(2);
+  if (!url || !out) {
+    console.error("usage: node scripts/shoot_site.js <url> <output.png>");
+    process.exit(1);
+  }
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_EXE || undefined, headless: true });
+  const context = await browser.newContext({ viewport: { width: 1600, height: 920 }, deviceScaleFactor: 3 });
+  const page = await context.newPage();
+  await page.goto(url, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(2500); // let the headline finish arriving
+  await page.screenshot({ path: out, type: "png" });
+  await browser.close();
+  console.log("saved", out);
+})().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
+});

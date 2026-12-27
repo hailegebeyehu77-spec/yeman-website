@@ -1,0 +1,20 @@
+{
+ "_comment": "Run by scripts/shoot_screens.js; see scripts/tours/README.md.",
+ "base": "http://127.0.0.1:8020",
+ "viewport": {"width": 1600, "height": 920},
+ "scale": 3,
+ "badge": "Demo data · fictional company",
+ "language_url": "/core/language/",
+ "login": {"path": "/accounts/login/", "user": "demo-owner"},
+ "pages": [
+  {"name": "erp-dashboard", "path": "/", "wait": 1600},
+  {"name": "erp-overview", "path": "/management/", "wait": 1600},
+  {"name": "erp-board", "path": "/projects/", "click": {"text": "Board"}, "wait": 1500},
+  {"name": "erp-project", "path": "/projects/1/", "wait": 1200},
+  {"name": "erp-approvals", "path": "/projects/approvals/", "wait": 1200},
+  {"name": "erp-inventory", "path": "/projects/inventory/", "wait": 1200},
+  {"name": "erp-pnl", "path": "/finance/profit-and-loss/", "wait": 1500},
+  {"name": "erp-payroll", "path": "/hr/payroll/1/", "wait": 1200},
+  {"name": "erp-amharic", "path": "/", "setlang": "am", "resetlang": "en", "wait": 1600}
+ ]
+}

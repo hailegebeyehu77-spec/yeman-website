@@ -1,5 +1,6 @@
 """Tests for the public website: pages, headers, redirects and the contact form."""
 
+import re
 from unittest.mock import patch
 
 from django.conf import settings
@@ -41,7 +42,9 @@ class PageTests(WebsiteTestCase):
     def test_home_renders(self):
         response = self.client.get(reverse("website:home"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Make your business")
+        # The headline is split into words so each can arrive on its own.
+        self.assertContains(response, 'class="hero__word hero__word--1">Make<')
+        self.assertContains(response, 'class="hero__word hero__word--6">run.<')
         self.assertContains(response, 'id="contact"')
         self.assertContains(response, "application/ld+json")
         self.assertContains(response, '"@type": "Organization"')
@@ -49,14 +52,64 @@ class PageTests(WebsiteTestCase):
 
     def test_work_cards_show_recordings_with_posters(self):
         response = self.client.get(reverse("website:home"))
-        self.assertContains(response, "data-video-toggle", count=len(CASE_STUDIES))
+        # One recording per Work card, plus the featured one in the hero.
+        self.assertContains(response, "data-video-toggle", count=len(CASE_STUDIES) + 1)
         for case in CASE_STUDIES.values():
             with self.subTest(case=case.slug):
                 self.assertTrue(case.hero.video, "the homepage card needs a recording")
                 self.assertContains(response, f'poster="{settings.STATIC_URL}{case.hero.poster_src}"')
                 self.assertContains(response, f'<source src="{settings.STATIC_URL}{case.hero.video_src}" type="video/mp4">')
-                for path in (case.hero.video_src, case.hero.poster_src, case.hero.src_1600):
+                self.assertContains(response, f'data-video-hd="{settings.STATIC_URL}{case.hero.video_hd_src}"')
+                for path in (case.hero.video_src, case.hero.video_hd_src, case.hero.poster_src, case.hero.src_1600):
                     self.assertTrue(finders.find(path), f"missing static file {path}")
+
+    def test_gallery_screenshots_exist_at_every_size(self):
+        for case in CASE_STUDIES.values():
+            for screen in case.screens:
+                for path in (screen.src_960, screen.src_1600, screen.src_3200):
+                    with self.subTest(case=case.slug, path=path):
+                        self.assertTrue(finders.find(path), f"missing static file {path}")
+
+    def test_hero_plays_the_featured_recording_and_links_the_case_study(self):
+        featured = next(iter(CASE_STUDIES.values()))
+        response = self.client.get(reverse("website:home"))
+        self.assertContains(response, "data-hero-recording")
+        self.assertContains(response, 'class="hero__word hero__word--1"')
+        self.assertContains(response, f'href="{reverse("website:case_study", args=[featured.slug])}"')
+        self.assertContains(
+            response,
+            f'<link rel="preload" as="image" href="{settings.STATIC_URL}{featured.hero.poster_src}" fetchpriority="high">',
+            html=False,
+        )
+
+    def test_proof_strip_states_facts(self):
+        response = self.client.get(reverse("website:home"))
+        self.assertContains(response, 'aria-label="YEMAN in numbers"')
+        self.assertContains(response, f'<strong class="proof__figure">{len(CASE_STUDIES)}</strong>')
+        self.assertContains(response, "Addis Ababa")
+
+    def test_interface_tiles_exist(self):
+        """Every tile picture referenced on the homepage and the case studies is a real file."""
+        pages = [reverse("website:home")]
+        pages += [reverse("website:case_study", args=[slug]) for slug in CASE_STUDIES]
+        referenced = set()
+        for url in pages:
+            html = self.client.get(url).content.decode()
+            referenced.update(re.findall(r"images/portfolio/tiles/[\w-]+\.webp", html))
+        self.assertGreaterEqual(len(referenced), 8)
+        for path in sorted(referenced):
+            with self.subTest(path=path):
+                self.assertTrue(finders.find(path), f"missing static file {path}")
+
+    def test_case_study_highlights_open_gallery_slides(self):
+        for case in CASE_STUDIES.values():
+            response = self.client.get(reverse("website:case_study", args=[case.slug]))
+            with self.subTest(case=case.slug):
+                self.assertTrue(case.highlights)
+                self.assertContains(response, 'id="highlights-title"')
+                self.assertContains(response, "data-slide=", count=len(case.highlights))
+                for tile in case.highlights:
+                    self.assertLess(tile.slide, len(case.screens))
 
     def test_home_accepts_head_requests(self):
         self.assertEqual(self.client.head(reverse("website:home")).status_code, 200)
