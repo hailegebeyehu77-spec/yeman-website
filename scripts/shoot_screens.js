@@ -7,7 +7,7 @@
 //   CHROME_EXE          optional Chromium binary; Playwright's own is used otherwise
 // Then: .venv/bin/python scripts/optimize_images.py   (after copying the PNGs to static/images/portfolio-src/)
 // screens.json: { "base": "http://127.0.0.1:8020", "viewport": {"width":1600,"height":920}, "scale": 3,
-//   "badge": "Demo data · fictional company", "login": {...as in a tour...},
+//   "badge": "Demo data · sample figures", "login": {...as in a tour...},
 //   "language_url": "/i18n/setlang/",   the view that switches the language (POST language + next)
 //   "pages": [{"name": "erp-dashboard", "path": "/", "click": "css or {role,name} or {text}", "wait": 900,
 //              "setlang": "am", "resetlang": "en", "viewport": {...}, "fullPage": false}] }

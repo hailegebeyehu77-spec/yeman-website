@@ -9,7 +9,7 @@
  "slow": 2,
  "format": "jpeg",
  "quality": 92,
- "badge": "Demo data · fictional company",
+ "badge": "Demo data · sample figures",
  "login": {
   "path": "/accounts/login/",
   "user": "demo-owner"

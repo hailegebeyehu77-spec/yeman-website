@@ -262,8 +262,8 @@ STEAM_ERP = CaseStudy(
         Item("YEMAN's contribution", "Full ERP design, development and ongoing support"),
     ),
     gallery_intro=(
-        "The main screens of the system, signed in as the owner. They show Demo Steam Works PLC, a "
-        "fictional company with invented customers and figures, not the client's records."
+        "The main screens of the system, signed in as the owner. The customers, projects and figures "
+        "are sample data, not the client's records."
     ),
     screens=ERP_SCREENS,
     features=(
@@ -337,8 +337,8 @@ STEAM_ERP = CaseStudy(
     ),
     highlights_heading=("Six screens that show", "how it works."),
     highlights_intro=(
-        "Close-ups from the system, cut from the same fictional demonstration company. Open one to see "
-        "the full screen in the gallery below."
+        "Close-ups from the system, filled with the same sample data. Open one to see the full screen "
+        "in the gallery below."
     ),
 )
 

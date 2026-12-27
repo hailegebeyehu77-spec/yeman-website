@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8020",
  "viewport": {"width": 1600, "height": 920},
  "scale": 3,
- "badge": "Demo data · fictional company",
+ "badge": "Demo data · sample figures",
  "language_url": "/core/language/",
  "login": {"path": "/accounts/login/", "user": "demo-owner"},
  "pages": [

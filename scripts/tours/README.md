@@ -10,29 +10,41 @@ wide, chosen by `static/js/main.js` on large, sharp screens), with
 `website/portfolio.py`.
 
 The recordings and screenshots are made from throwaway copies of the
-applications filled with fictional data, signed in as a demo owner. Never
+applications filled with sample data, signed in as a demo owner. Never
 record the live systems or real client records.
 
-## The demonstration company
+## The company shown
 
-steam-erp carries the client's name and logo, so the throwaway copy is given a
-fictional identity before anything is recorded: the company profile becomes
-"Demo Steam Works PLC" and the two logo templates are replaced by the ones in
-`steam-erp-demo-data/brand/` (copied over `core/templates/core/_brand.html`
-and `_logo.html` in the throwaway export only, never in the real repository).
-`rename_fictional.py` renames the company and any generated customer or
-supplier whose name could be read as a real business. Every frame also carries
-a "Demo data" badge, drawn by `scripts/tour_overlays.js`.
+The throwaway copy of steam-erp keeps the client's logo and company name,
+ADDIS IMPORT PLC, as the live system shows them (the owner's decision of
+2026-12-27), but every customer, supplier, project and figure is sample data,
+and every frame carries a "Demo data · sample figures" badge drawn by
+`scripts/tour_overlays.js`. `rename_fictional.py` sets the company profile
+(name from `DEMO_COMPANY_NAME`, blank tax numbers and contact details) and
+renames any generated customer or supplier whose name could be read as a real
+business. The old system shows no company name, so its copy only gets the
+invented customer names and a "Demo data · fictional customers" badge.
+
+For a demo that must not show the client at all, `steam-erp-demo-data/brand/`
+holds a fictional logo, Demo Steam Works: copy its two templates over
+`core/templates/core/_brand.html` and `_logo.html` in the throwaway export
+(never in the real repository) and run `rename_fictional.py` with
+`DEMO_COMPANY_NAME="Demo Steam Works PLC"`.
 
 ## Making a recording
 
 1. Run the application on this computer with sample data and a demo owner
    account. steam-erp's `./run_local.sh` loads its demo data; the scripts in
    `steam-erp-demo-data/` and `steam-management-system-demo-data/` add a year
-   of fictional history on top (see their READMEs), and `rename_fictional.py`
+   of sample history on top (see their READMEs), and `rename_fictional.py`
    runs last, against that throwaway database only:
 
        DATABASE_URL=sqlite:///.../demo.sqlite3 python manage.py shell < scripts/tours/rename_fictional.py
+
+   Then make the throwaway export load its page assets from disk, so a slow
+   connection cannot stall the recording (see "If a recording looks wrong"):
+
+       .venv/bin/python scripts/tours/localize_erp_assets.py /path/to/throwaway/steam-erp
 
 2. Tools, once: `npm install playwright && npx playwright install chromium` in a
    scratch folder (set `NODE_PATH` to its `node_modules`; if the installed
@@ -95,6 +107,13 @@ still from the running dev server before cutting:
   4K). Run the recording again; nothing was written to the site.
 - Blurry 4K output: check that `scale` is 3 in the tour file and that the
   frames in the capture folder are 4320x2700, not 1440x900.
+- Pages half-styled (menus open, blue links, a serif fallback font), "capture
+  stalled" messages and steps timing out: steam-erp's pages load Bootstrap,
+  its icon font, the Inter and Noto Sans Ethiopic fonts, Turbo and Chart.js
+  from the jsDelivr CDN, and on a slow or patchy connection the first load of
+  each page waits on them. `localize_erp_assets.py` copies those files into
+  the throwaway export and points its templates at them; run it once before
+  recording. The export's own CSS and images were always local.
 - The 4K file freezes part-way through on a Mac or iPhone (media error 3,
   VideoToolbox -12909) although ffmpeg decodes it: the stream exceeds H.264
   level 5.2. x264's animation tuning asks for ten reference frames, and

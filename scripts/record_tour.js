@@ -13,7 +13,7 @@
 //   "slow": 2,      run the tour in slow motion (all pauses, cursor moves and CSS animations twice as slow)
 //                   so the frames play back at 30 frames a second; encode_tour.py speeds them up again
 //   "format": "jpeg", "quality": 92,   frame format; "png" is lossless but slow at high scales
-//   "badge": "Demo data · fictional company",   a pill drawn in the bottom-right corner of every frame
+//   "badge": "Demo data · sample figures",   a pill drawn in the bottom-right corner of every frame
 //   "login": {"path":"/accounts/login/","user":"demo-owner","pwFile":"...","userSel":"input[name=username]","passSel":"input[name=password]"},
 //   "start": "/", "steps": [ ... ] }
 // step: {"goto":"/path"} | {"click":"css"} | {"clickText":"Board"} | {"hover":"css"} | {"scroll":600,"ms":900}

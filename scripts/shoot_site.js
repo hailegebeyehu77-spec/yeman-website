@@ -15,9 +15,13 @@ const { chromium } = require("playwright");
   const browser = await chromium.launch({ executablePath: process.env.CHROME_EXE || undefined, headless: true });
   const context = await browser.newContext({ viewport: { width: 1600, height: 920 }, deviceScaleFactor: 3 });
   const page = await context.newPage();
-  await page.goto(url, { waitUntil: "networkidle" });
+  // "load", not "networkidle": the hero recording streams for as long as it
+  // plays, so the network never goes idle on a server without range support.
+  await page.goto(url, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(2500); // let the headline finish arriving
+  // Hold every recording on its first frame so the still is the same each time.
+  await page.evaluate(() => document.querySelectorAll("video").forEach((v) => { v.pause(); v.currentTime = 0; }));
+  await page.waitForTimeout(3000); // let the headline finish arriving
   await page.screenshot({ path: out, type: "png" });
   await browser.close();
   console.log("saved", out);

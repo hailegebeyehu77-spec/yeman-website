@@ -5,23 +5,28 @@ Management System, against the demo database only, never a live one:
 
     DATABASE_URL=sqlite:///.../demo.sqlite3 python manage.py shell < scripts/tours/rename_fictional.py
 
-The company (steam-erp) becomes the fictional Demo Steam Works PLC. Customer
-and supplier names that could be read as real businesses are replaced with
-invented ones, and any text that quoted an old name (project titles, notes,
-descriptions) is updated to match. People's names in the demo data are
+The company profile (steam-erp) is set to DEMO_COMPANY_NAME, by default
+ADDIS IMPORT PLC as the live system shows it (the owner's decision of
+2026-12-27), with blank tax numbers and contact details; set it to a made-up
+name such as "Demo Steam Works PLC" for a demo that must not show the client.
+Customer and supplier names that could be read as real businesses are replaced
+with invented ones, and any text that quoted an old name (project titles,
+notes, descriptions) is updated to match. People's names in the demo data are
 ordinary invented names and are left alone.
 """
+
+import os
 
 from django.apps import apps
 from django.db import transaction
 
 COMPANY = {
-    "name": "Demo Steam Works PLC",
+    "name": os.environ.get("DEMO_COMPANY_NAME", "ADDIS IMPORT PLC"),
     "tin": "",
     "vat_number": "",
-    "phone": "0911 000 000",
-    "email": "hello@demo-steam-works.example",
-    "address": "Demo Street, Addis Ababa",
+    "phone": "",
+    "email": "",
+    "address": "Addis Ababa",
 }
 
 CUSTOMERS = {
