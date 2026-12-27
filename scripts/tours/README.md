@@ -95,3 +95,14 @@ still from the running dev server before cutting:
   4K). Run the recording again; nothing was written to the site.
 - Blurry 4K output: check that `scale` is 3 in the tour file and that the
   frames in the capture folder are 4320x2700, not 1440x900.
+- The 4K file freezes part-way through on a Mac or iPhone (media error 3,
+  VideoToolbox -12909) although ffmpeg decodes it: the stream exceeds H.264
+  level 5.2. x264's animation tuning asks for ten reference frames, and
+  without a pinned level it labels the file Level 6.0, which Apple's hardware
+  decoder refuses. `encode_tour.py` pins level 5.2, reads the level back and,
+  on a Mac, decodes the whole file through VideoToolbox before accepting it;
+  a clip encoded any other way should go through the script again. The player
+  also falls back to the standard file from the same moment if a browser
+  rejects the 4K one, so visitors see a short drop in sharpness, not a freeze.
+- To check the 4K path by hand on a narrow window or a slow connection, open
+  the page with `?video=hd` added to the address.

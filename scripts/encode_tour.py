@@ -3,10 +3,19 @@
 Usage: python3 scripts/encode_tour.py <capture dir> static/videos/portfolio/<name>.mp4
 
 Writes <name>.mp4 (1728 px wide, H.264 High profile level 4.1, which every
-phone decodes in hardware), <name>-hd.mp4 (3840 px wide, for large sharp
-screens; see static/js/main.js for how one is chosen) and <name>-poster.webp
-(1920 px wide, the first frame). Set TOUR_WIDTHS="1728,3840" or
-TOUR_CRF="22,23" (one value per width) to change the sizes or quality.
+phone decodes in hardware), <name>-hd.mp4 (3840 px wide, level 5.2, for large
+sharp screens; see static/js/main.js for how one is chosen) and
+<name>-poster.webp (1920 px wide, the first frame). Set TOUR_WIDTHS="1728,3840"
+or TOUR_CRF="22,23" (one value per width) to change the sizes or quality, or
+TOUR_SKIP="1728" to leave a rendition as it is.
+
+Both renditions pin an H.264 level on purpose. The animation tuning asks x264
+for ten reference frames; without a level x264 keeps them and labels the 4K
+stream Level 6.0, which Apple's hardware decoder (Safari and Chrome on Macs and
+iPhones) rejects part-way through (VideoToolbox error -12909), so the recording
+freezes. With a level set, x264 trims the references to what that level allows.
+After encoding, the script reads the level back and, on a Mac, decodes the whole
+file through VideoToolbox; it stops if either check fails.
 
 Needs ffmpeg with libx264: the FFMPEG environment variable, ffmpeg on the PATH,
 or the imageio-ffmpeg package. Pillow writes the poster.
@@ -34,6 +43,7 @@ widths = [int(w) for w in os.environ.get("TOUR_WIDTHS", "1728,3840").split(",")]
 # scrolling sections, which are expensive for H.264, keep to a sensible size.
 crfs = os.environ.get("TOUR_CRF", "22,23").split(",")
 crfs = (crfs * len(widths))[: len(widths)] if len(crfs) < len(widths) else crfs
+skip = {int(w) for w in os.environ.get("TOUR_SKIP", "").split(",") if w.strip()}
 meta = json.loads((d / "frames.json").read_text())
 frames = meta["frames"]
 speed = float(meta.get("speed", 1) or 1)  # frames captured in slow motion are played back faster
@@ -48,9 +58,10 @@ lines.append(f"file 'frames/{frames[-1]['file']}'")
 
 def encode(width, target, crf):
     # Standard definition keeps to level 4.1 so phones decode it in hardware;
-    # the HD rendition lets x264 pick the level (5.2 for 3840x2400 at 30 fps).
+    # the HD rendition is pinned to 5.2 (the ceiling of most hardware decoders
+    # at 3840x2400, 30 fps). Never leave the level unset: see the docstring.
     # The rate cap only trims bursts while a long table scrolls past.
-    level = ["-level", "4.1"] if width <= 1920 else []
+    level = ["-level", "4.1"] if width <= 1920 else ["-level", "5.2"]
     cap = ["-maxrate", "3M", "-bufsize", "6M"] if width <= 1920 else ["-maxrate", "7M", "-bufsize", "14M"]
     cmd = [FF, "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "concat.txt"),
            "-vf", f"scale={width}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p",
@@ -63,9 +74,34 @@ def encode(width, target, crf):
     m = re.search(r"Duration: (\d+:\d+:\d+\.\d+).*?\n.*?Video: (.*?)\n", info, re.S)
     print(f"{target.name}: {target.stat().st_size/1e6:.2f} MB, duration {m.group(1) if m else '?'}, "
           f"{m.group(2).strip()[:120] if m else ''}")
+    check(target)
+
+
+def check(target):
+    """Refuse a stream that hardware decoders would reject."""
+    trace = subprocess.run([FF, "-v", "trace", "-i", str(target), "-t", "0.1", "-c:v", "copy",
+                            "-bsf:v", "trace_headers", "-f", "null", "-"], capture_output=True, text=True).stderr
+    level = re.search(r"level_idc\s+[01]+\s*=\s*(\d+)", trace)
+    refs = re.search(r"max_num_ref_frames\s+[01]+\s*=\s*(\d+)", trace)
+    level = int(level.group(1)) if level else 0
+    refs = int(refs.group(1)) if refs else 0
+    hw = subprocess.run([FF, "-hide_banner", "-hwaccels"], capture_output=True, text=True).stdout
+    verdict = "hardware decode not checked (no VideoToolbox here)"
+    if "videotoolbox" in hw:
+        probe = subprocess.run([FF, "-hide_banner", "-v", "error", "-hwaccel", "videotoolbox", "-i", str(target),
+                                "-f", "null", "-"], capture_output=True, text=True).stderr.strip()
+        if probe:
+            sys.exit(f"{target.name}: Apple's hardware decoder rejected the stream:\n{probe[:400]}")
+        verdict = "decodes through VideoToolbox"
+    print(f"  level {level // 10}.{level % 10}, {refs} reference frames, {verdict}")
+    if level > 52:
+        sys.exit(f"{target.name}: H.264 level {level / 10} is above 5.2; hardware decoders will refuse it")
 
 
 for i, width in enumerate(widths):
+    if width in skip:
+        print(f"{width} px rendition left as it is (TOUR_SKIP)")
+        continue
     encode(width, out if width == widths[0] else out.with_name(f"{out.stem}-hd{out.suffix}"), crfs[i])
 
 try:

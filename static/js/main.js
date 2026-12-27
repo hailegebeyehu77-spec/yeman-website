@@ -88,11 +88,18 @@
        or asked their browser to save data. Each recording exists twice: the
        standard file suits phones and small windows; the 4K file is used when
        the recording is drawn on at least 1000 device pixels of a screen wider
-       than a phone, unless the visitor saves data or is on a slow connection. */
+       than a phone, unless the visitor saves data or is on a slow connection.
+       If a browser cannot decode the 4K file (hardware decoders differ in what
+       they accept), playback carries on with the standard file from the same
+       moment instead of freezing on the last good frame. */
     var connection = navigator.connection || {};
     var saveData = Boolean(connection.saveData);
     var slowConnection = /(^|-)(2g|3g)$/.test(connection.effectiveType || "");
+    var forceHd = /[?&]video=hd(&|$)/.test(window.location.search); /* for checking the 4K path by hand */
     var wantsHd = function (video) {
+        if (forceHd) {
+            return true;
+        }
         var devicePixels = (video.getBoundingClientRect().width || 0) * (window.devicePixelRatio || 1);
         return !saveData && !slowConnection && window.screen.width >= 900 && devicePixels >= 1000;
     };
@@ -104,11 +111,16 @@
         }
         var hdSource = video.getAttribute("data-video-hd");
         var source = video.querySelector("source");
+        var standardSource = source ? source.getAttribute("src") : "";
+        var usingHd = false;
         if (hdSource && source && wantsHd(video)) {
             source.src = hdSource;
+            usingHd = true;
             video.load();
         }
         var wanted = !reduceMotion && !saveData;
+        var inView = !("IntersectionObserver" in window);
+        var lastTime = 0;
         var setState = function () {
             var playing = !video.paused && !video.ended;
             box.classList.toggle("is-playing", playing);
@@ -120,6 +132,52 @@
                 attempt.catch(setState);
             }
         };
+        var fallBack = function () {
+            if (!usingHd) {
+                return;
+            }
+            usingHd = false;
+            var at = lastTime || video.currentTime || 0;
+            var resumed = false;
+            var patience;
+            /* Servers that answer range requests make the whole file seekable at
+               once; others only as far as it has downloaded. Wait a little for
+               the old position to become reachable before starting over. */
+            var resume = function (force) {
+                var ranges = video.seekable;
+                var reachable = at < 0.5 || (ranges.length > 0 && ranges.end(ranges.length - 1) >= at);
+                if (resumed || (!reachable && force !== true)) {
+                    return;
+                }
+                resumed = true;
+                clearTimeout(patience);
+                ["loadedmetadata", "progress", "canplay"].forEach(function (name) {
+                    video.removeEventListener(name, resume);
+                });
+                if (reachable && at >= 0.5) {
+                    video.currentTime = at;
+                }
+                if (wanted && inView) {
+                    play();
+                }
+            };
+            patience = setTimeout(function () { resume(true); }, 4000);
+            video.preload = "auto";
+            ["loadedmetadata", "progress", "canplay"].forEach(function (name) {
+                video.addEventListener(name, resume);
+            });
+            source.src = standardSource;
+            video.load();
+        };
+        video.addEventListener("error", fallBack);
+        if (source) {
+            source.addEventListener("error", fallBack);
+        }
+        video.addEventListener("timeupdate", function () {
+            if (!video.seeking) {
+                lastTime = video.currentTime;
+            }
+        });
         video.addEventListener("play", setState);
         video.addEventListener("pause", setState);
         var togglePlayback = function () {
@@ -135,6 +193,7 @@
         if ("IntersectionObserver" in window) {
             new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
+                    inView = entry.isIntersecting;
                     if (entry.isIntersecting) {
                         if (wanted) {
                             play();
